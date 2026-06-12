@@ -46,6 +46,7 @@ export default function RequestPlanDetailsScreen() {
         <TextInput
           style={styles.input}
           placeholder="مثال: 5"
+          placeholderTextColor="#94A3B8"
           value={value}
           onChangeText={setValue}
           keyboardType="numeric"
@@ -53,7 +54,6 @@ export default function RequestPlanDetailsScreen() {
       </View>
     );
   };
-
   const renderToggle = (
     title: string,
     value: boolean,
@@ -167,6 +167,7 @@ export default function RequestPlanDetailsScreen() {
           <TextInput
             style={styles.input}
             placeholder="مثال: 3"
+            placeholderTextColor="#94A3B8"
             value={stagesCount}
             onChangeText={setStagesCount}
             keyboardType="numeric"
@@ -195,21 +196,23 @@ const styles = StyleSheet.create({
 
   header: {
     marginBottom: 24,
-    alignItems: "flex-end",
+    alignItems: "flex-start",
   },
 
   title: {
+    width: "100%",
     fontSize: 26,
     fontWeight: "800",
     color: "#0F172A",
     marginBottom: 6,
-    textAlign: "right",
+    textAlign: "left",
   },
 
   subtitle: {
+    width: "100%",
     fontSize: 14,
     color: "#64748B",
-    textAlign: "right",
+    textAlign: "left",
     lineHeight: 22,
   },
 
@@ -220,7 +223,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#E2E8F0",
     marginBottom: 14,
-    flexDirection: "row-reverse",
+    flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
   },
@@ -229,18 +232,21 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: "800",
     color: "#0F172A",
+    textAlign: "right",
   },
 
   inputContainer: {
     marginBottom: 16,
-    alignItems: "flex-end",
+    alignItems: "flex-start",
   },
 
   label: {
+    width: "100%",
     fontSize: 14,
     fontWeight: "700",
     color: "#0F172A",
     marginBottom: 6,
+    textAlign: "left",
   },
 
   input: {
@@ -251,6 +257,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#E2E8F0",
     textAlign: "right",
+    color: "#0F172A",
   },
 
   button: {

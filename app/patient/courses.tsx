@@ -262,23 +262,24 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "#F8FAFC",
     paddingHorizontal: 16,
-    paddingTop: 16,
+    paddingTop: 45,
   },
 
   headerTitle: {
     fontSize: 28,
     fontWeight: "800",
     color: "#0F172A",
-    textAlign: "right",
-    marginBottom: 8,
+    textAlign: "left",
+    marginTop: 30,
+    marginBottom: 6,
   },
 
   headerSubtitle: {
     fontSize: 14,
     color: "#64748B",
-    textAlign: "right",
+    textAlign: "left",
     lineHeight: 22,
-    marginBottom: 20,
+    marginBottom: 24,
   },
 
   listContent: {
@@ -332,7 +333,7 @@ const styles = StyleSheet.create({
     fontSize: 21,
     fontWeight: "800",
     color: "#0F172A",
-    textAlign: "right",
+    textAlign: "left",
     marginBottom: 8,
   },
 
@@ -340,7 +341,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 22,
     color: "#64748B",
-    textAlign: "right",
+    textAlign: "left",
     marginBottom: 16,
   },
 
@@ -381,7 +382,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: "800",
     color: "#0F172A",
-    textAlign: "right",
+    textAlign: "left",
     marginBottom: 6,
   },
 
@@ -392,7 +393,7 @@ const styles = StyleSheet.create({
   tabSubtitle: {
     fontSize: 13,
     color: "#64748B",
-    textAlign: "right",
+    textAlign: "left",
     lineHeight: 20,
   },
 

@@ -1,7 +1,7 @@
 import BackButton from "@/components/BackButton";
-import API_BASE_URL from "@/services/api";
+import API_BASE_URL from "@/services/apiService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { router, useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import {
   Alert,
@@ -9,8 +9,7 @@ import {
   ScrollView,
   StyleSheet,
   Text,
-  TouchableOpacity,
-  View,
+  View
 } from "react-native";
 
 type PlanItem = {
@@ -99,9 +98,19 @@ export default function DoctorPublishedPlansScreen() {
         showsVerticalScrollIndicator={false}
       >
         <Text style={styles.header}>الخطط العلاجية المنشورة</Text>
+        <Text style={styles.subtitle}>
+          عرض الخطط العلاجية المنشورة ومتابعة تفاصيل كل خطة
+        </Text>
+
+        <View style={styles.countCard}>
+          <Text style={styles.countNumber}>{plans.length}</Text>
+          <Text style={styles.countLabel}>إجمالي الخطط المنشورة</Text>
+        </View>
 
         {plans.length === 0 ? (
-          <Text style={styles.emptyText}>لا توجد خطط منشورة حالياً</Text>
+          <View style={styles.emptyContainer}>
+            <Text style={styles.emptyText}>لا توجد خطط منشورة حالياً</Text>
+          </View>
         ) : (
           plans.map((plan) => {
             const stages = plan.stages || [];
@@ -169,22 +178,6 @@ export default function DoctorPublishedPlansScreen() {
                     </View>
                   ))}
                 </View>
-
-                <TouchableOpacity
-                  style={styles.manageButton}
-                  onPress={() =>
-                    router.push({
-                      pathname: "/doctor/doctor-plan-management",
-
-                      params: {
-                        planId: String(plan.planRequestId),
-                        planTitle: plan.title,
-                      },
-                    } as any)
-                  }
-                >
-                  <Text style={styles.manageButtonText}>إدارة المرضى</Text>
-                </TouchableOpacity>
               </View>
             );
           })
@@ -207,17 +200,60 @@ const styles = StyleSheet.create({
 
   header: {
     fontSize: 28,
-    fontWeight: "800",
+    fontWeight: "600",
     color: "#0F172A",
-    textAlign: "right",
+    textAlign: "left",
+    marginTop: 30,
+    marginBottom: 18,
+  },
+
+  countCard: {
+    backgroundColor: "#FFFFFF",
+    borderWidth: 1,
+    borderColor: "#E2E8F0",
+    borderRadius: 18,
+    paddingVertical: 12,
+    paddingHorizontal: 24,
+    alignItems: "center",
+    justifyContent: "center",
+    alignSelf: "center",
+    width: "100%",
     marginBottom: 24,
+  },
+
+  countNumber: {
+    fontSize: 24,
+    fontWeight: "800",
+    color: "#7C3AED",
+    marginBottom: 4,
+    textAlign: "center",
+  },
+
+  countLabel: {
+    fontSize: 13,
+    color: "#475569",
+    fontWeight: "700",
+    textAlign: "center",
+  },
+
+  emptyContainer: {
+    width: "100%",
+    alignSelf: "center",
+    backgroundColor: "#FFFFFF",
+    borderWidth: 1,
+    borderColor: "#E2E8F0",
+    borderRadius: 18,
+    paddingVertical: 22,
+    paddingHorizontal: 16,
+    alignItems: "center",
+    justifyContent: "center",
   },
 
   emptyText: {
     textAlign: "center",
-    marginTop: 60,
     color: "#64748B",
-    fontSize: 15,
+    fontSize: 16,
+    fontWeight: "700",
   },
 
   card: {
@@ -249,6 +285,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 8,
     borderRadius: 999,
+  },
+  subtitle: {
+    fontSize: 16,
+    color: "#64748B",
+    textAlign: "left",
+    marginBottom: 24,
   },
 
   statusText: {

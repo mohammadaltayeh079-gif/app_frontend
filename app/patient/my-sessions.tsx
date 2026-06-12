@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
   FlatList,
-  Image,
   SafeAreaView,
   StyleSheet,
   Text,
@@ -130,17 +129,6 @@ export default function MySessionsScreen() {
               onPress={() => joinVoiceSession(item)}
               activeOpacity={0.9}
             >
-              <Image
-                source={{
-                  uri:
-                    item.doctorImage ||
-                    item.doctorPhoto ||
-                    item.doctor_image ||
-                    "https://via.placeholder.com/100",
-                }}
-                style={styles.image}
-              />
-
               <View style={styles.info}>
                 <Text style={styles.doctorName}>
                   {item.doctorName ??
@@ -179,7 +167,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#FFFFFF",
-    paddingTop: 30,
+    paddingTop: 60,
     paddingHorizontal: 20,
   },
   title: {
@@ -193,52 +181,59 @@ const styles = StyleSheet.create({
     paddingBottom: 20,
   },
   card: {
-    flexDirection: "row-reverse",
-    alignItems: "center",
     backgroundColor: "#FFFFFF",
-    borderRadius: 18,
-    padding: 16,
-    marginBottom: 16,
+    borderRadius: 28,
+    padding: 20,
+    marginBottom: 18,
     borderWidth: 1,
-    borderColor: "#E2E8F0",
+    borderColor: "#E5E7EB",
+
     shadowColor: "#000",
-    shadowOpacity: 0.05,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 3,
+    shadowOpacity: 0.06,
+    shadowRadius: 12,
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+
+    elevation: 4,
+
+    alignItems: "flex-end",
   },
-  image: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
-    marginLeft: 14,
-    backgroundColor: "#E2E8F0",
-  },
+
   info: {
-    flex: 1,
+    width: "100%",
     alignItems: "flex-end",
   },
   doctorName: {
+    width: "100%",
     color: "#0F172A",
-    fontSize: 18,
-    fontWeight: "700",
-    marginBottom: 4,
+    fontSize: 22,
+    fontWeight: "800",
+    textAlign: "left",
   },
   specialty: {
-    color: "#475569",
-    fontSize: 14,
-    marginBottom: 8,
+    width: "100%",
+    color: "#64748B",
+    fontSize: 15,
+    marginTop: 4,
+    marginBottom: 10,
+    textAlign: "left",
   },
   details: {
-    color: "#64748B",
-    fontSize: 14,
-    marginBottom: 2,
+    width: "100%",
+    color: "#475569",
+    fontSize: 15,
+    textAlign: "left",
+    marginBottom: 6,
   },
   joinText: {
-    color: "#6366F1",
-    fontSize: 14,
-    fontWeight: "700",
-    marginTop: 8,
+    width: "100%",
+    color: "#7C3AED",
+    fontSize: 16,
+    fontWeight: "800",
+    marginTop: 10,
+    textAlign: "left",
   },
   empty: {
     textAlign: "center",

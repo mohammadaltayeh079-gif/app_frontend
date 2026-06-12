@@ -1,9 +1,6 @@
 import AppAlert from "@/components/AppAlert";
 import API_BASE_URL from "@/services/apiService";
-import {
-  getTreatmentPlanRequestById,
-  unlockTreatmentPlanItem,
-} from "@/services/doctor";
+import { getTreatmentPlanRequestById } from "@/services/doctor";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as DocumentPicker from "expo-document-picker";
 import { router, useLocalSearchParams } from "expo-router";
@@ -190,18 +187,6 @@ export default function CompletePlanScreen() {
     }
   };
 
-  const handleUnlockItem = async (item: PlanItem) => {
-    const result = await unlockTreatmentPlanItem(item.itemId);
-
-    if (!result) {
-      showAppAlert("خطأ", "فشل فتح العنصر للمريض");
-      return;
-    }
-
-    showAppAlert("تم", "تم فتح العنصر للمريض");
-    loadPlan();
-  };
-
   const handlePublish = async () => {
     try {
       const token =
@@ -321,15 +306,6 @@ export default function CompletePlanScreen() {
             onPress={() => handleSave(item)}
           >
             <Text style={styles.buttonText}>حفظ المحتوى</Text>
-          </TouchableOpacity>
-        )}
-
-        {item.isCompleted && !item.isAvailable && (
-          <TouchableOpacity
-            style={styles.unlockButton}
-            onPress={() => handleUnlockItem(item)}
-          >
-            <Text style={styles.unlockButtonText}>فتح للمريض</Text>
           </TouchableOpacity>
         )}
 
@@ -580,20 +556,6 @@ const styles = StyleSheet.create({
   },
 
   buttonText: {
-    color: "#FFFFFF",
-    fontSize: 14,
-    fontWeight: "800",
-  },
-
-  unlockButton: {
-    backgroundColor: "#2563EB",
-    padding: 13,
-    borderRadius: 14,
-    alignItems: "center",
-    marginTop: 10,
-  },
-
-  unlockButtonText: {
     color: "#FFFFFF",
     fontSize: 14,
     fontWeight: "800",

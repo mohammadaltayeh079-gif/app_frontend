@@ -200,14 +200,14 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: "800",
     color: "#0F172A",
-    textAlign: "right",
+    textAlign: "left",
     marginBottom: 18,
   },
 
   agreementText: {
     fontSize: 13,
     color: "#475569",
-    textAlign: "right",
+    textAlign: "left",
     lineHeight: 26,
     marginBottom: 12,
   },
@@ -247,7 +247,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: "#0F172A",
     fontWeight: "700",
-    textAlign: "right",
+    textAlign: "left",
   },
 
   agreeButton: {
@@ -269,7 +269,7 @@ const styles = StyleSheet.create({
 
   header: {
     marginBottom: 20,
-    alignItems: "flex-end",
+    alignItems: "flex-start",
   },
 
   title: {
@@ -289,7 +289,7 @@ const styles = StyleSheet.create({
 
   inputContainer: {
     marginBottom: 18,
-    alignItems: "flex-end",
+    alignItems: "flex-start",
   },
 
   label: {
@@ -344,7 +344,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: "#64748B",
     textAlign: "right",
-    alignSelf: "flex-end",
+    alignSelf: "flex-start",
   },
 
   button: {

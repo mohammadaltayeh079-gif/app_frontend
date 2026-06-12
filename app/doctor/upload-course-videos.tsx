@@ -4,13 +4,12 @@ import * as DocumentPicker from "expo-document-picker";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import {
-  Alert,
   SafeAreaView,
   ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
-  View,
+  View
 } from "react-native";
 import BackButton from "../../components/BackButton";
 
@@ -39,6 +38,9 @@ export default function UploadCourseVideosScreen() {
   const [courseDetails, setCourseDetails] = useState<any>(null);
   const [uploadedVideos, setUploadedVideos] = useState<any[]>([]);
   const [publishModalVisible, setPublishModalVisible] = useState(false);
+  const [alertVisible, setAlertVisible] = useState(false);
+  const [alertTitle, setAlertTitle] = useState("");
+  const [alertMessage, setAlertMessage] = useState("");
   const loadCourseDetails = async () => {
     try {
       const token = await AsyncStorage.getItem("doctorToken");
@@ -64,7 +66,7 @@ export default function UploadCourseVideosScreen() {
       setCourseDetails(data);
     } catch (error) {
       console.log("LOAD COURSE DETAILS ERROR:", error);
-      Alert.alert("خطأ", "فشل تحميل تفاصيل الدورة");
+      showAlert("خطأ", "فشل تحميل تفاصيل الدورة");
     }
   };
 
@@ -76,7 +78,11 @@ export default function UploadCourseVideosScreen() {
       console.log("LOAD UPLOADED VIDEOS ERROR:", error);
     }
   };
-
+  const showAlert = (title: string, message: string) => {
+    setAlertTitle(title);
+    setAlertMessage(message);
+    setAlertVisible(true);
+  };
   useEffect(() => {
     loadCourseDetails();
     loadUploadedVideos();
@@ -110,7 +116,7 @@ export default function UploadCourseVideosScreen() {
       !videoOrder ||
       !videoUri
     ) {
-      Alert.alert("تنبيه", "يرجى اختيار فيديو أولاً");
+      showAlert("تنبيه", "يرجى اختيار فيديو أولاً");
       return;
     }
 
@@ -124,11 +130,11 @@ export default function UploadCourseVideosScreen() {
     });
 
     if (!result) {
-      Alert.alert("خطأ", "فشل رفع الفيديو");
+      showAlert("خطأ", "فشل رفع الفيديو");
       return;
     }
 
-    Alert.alert("تم", "تم رفع الفيديو بنجاح");
+    showAlert("تم بنجاح", "تم رفع الفيديو بنجاح");
 
     await loadUploadedVideos();
 
@@ -151,7 +157,7 @@ export default function UploadCourseVideosScreen() {
     const result = await publishCourse(Number(selectedCourseRequestId));
 
     if (!result) {
-      Alert.alert("خطأ", "فشل نشر الدورة");
+      showAlert("خطأ", "فشل نشر الدورة");
       return;
     }
 
@@ -281,6 +287,12 @@ export default function UploadCourseVideosScreen() {
           setPublishModalVisible(false);
           router.replace("/doctor/home" as any);
         }}
+      />
+      <AppAlert
+        visible={alertVisible}
+        title={alertTitle}
+        message={alertMessage}
+        onClose={() => setAlertVisible(false)}
       />
     </SafeAreaView>
   );

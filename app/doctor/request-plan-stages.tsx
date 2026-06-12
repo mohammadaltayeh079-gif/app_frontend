@@ -395,7 +395,7 @@ const styles = StyleSheet.create({
 
   header: {
     marginBottom: 20,
-    alignItems: "flex-end",
+    alignItems: "flex-start",
   },
 
   title: {
@@ -403,13 +403,13 @@ const styles = StyleSheet.create({
     fontWeight: "800",
     color: "#0F172A",
     marginBottom: 6,
-    textAlign: "right",
+    textAlign: "left",
   },
 
   subtitle: {
     color: "#64748B",
     fontSize: 14,
-    textAlign: "right",
+    textAlign: "left",
     lineHeight: 22,
   },
 
@@ -426,7 +426,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: "800",
     color: "#0F172A",
-    textAlign: "right",
+    textAlign: "left",
     marginBottom: 16,
   },
 
@@ -441,7 +441,7 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: "800",
     color: "#4338CA",
-    textAlign: "right",
+    textAlign: "left",
     marginBottom: 12,
   },
 
@@ -458,14 +458,14 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: "800",
     color: "#0F172A",
-    textAlign: "right",
+    textAlign: "left",
     marginBottom: 12,
   },
 
   fieldBox: {
     width: "100%",
     marginBottom: 12,
-    alignItems: "flex-end",
+    alignItems: "flex-start",
   },
 
   inputLabel: {
@@ -474,7 +474,7 @@ const styles = StyleSheet.create({
     color: "#0F172A",
     marginBottom: 7,
     textAlign: "right",
-    alignSelf: "flex-end",
+    alignSelf: "flex-start",
   },
 
   input: {

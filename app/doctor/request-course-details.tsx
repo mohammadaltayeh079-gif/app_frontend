@@ -28,7 +28,14 @@ export default function RequestCourseDetailsScreen() {
       Alert.alert("تنبيه", "يرجى تعبئة أهداف الدورة والسعر وعدد المراحل");
       return;
     }
-
+    console.log("COURSE DETAILS NEXT:", {
+      courseTitle,
+      courseSummary,
+      coverImage,
+      goalsText,
+      price,
+      stagesCount,
+    });
     router.push({
       pathname: "/doctor/request-course-stages" as any,
       params: {
@@ -142,14 +149,14 @@ const styles = StyleSheet.create({
     fontSize: 28,
     fontWeight: "900",
     color: "#0F172A",
-    textAlign: "right",
+    textAlign: "left",
     marginBottom: 8,
   },
 
   subtitle: {
     fontSize: 14,
     color: "#64748B",
-    textAlign: "right",
+    textAlign: "left",
     lineHeight: 22,
     marginBottom: 18,
   },
@@ -167,7 +174,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: "#92400E",
     lineHeight: 24,
-    textAlign: "right",
+    textAlign: "left",
     fontWeight: "600",
   },
 
@@ -181,8 +188,8 @@ const styles = StyleSheet.create({
     fontWeight: "900",
     color: "#0F172A",
     marginBottom: 9,
-    textAlign: "right",
-    alignSelf: "flex-end",
+    textAlign: "left",
+    alignSelf: "flex-start",
   },
 
   input: {

@@ -1,4 +1,3 @@
-import BackButton from "@/components/BackButton";
 import { router } from "expo-router";
 import {
   SafeAreaView,
@@ -12,8 +11,6 @@ import {
 export default function DoctorSafeSpaceScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
-      <BackButton />
-
       <ScrollView
         contentContainerStyle={styles.container}
         showsVerticalScrollIndicator={false}
@@ -88,12 +85,6 @@ export default function DoctorSafeSpaceScreen() {
 
         <View style={styles.infoRow}>
           <View style={styles.infoBox}>
-            <Text style={styles.infoIcon}>🔒</Text>
-            <Text style={styles.infoTitle}>خصوصية</Text>
-            <Text style={styles.infoText}>بيانات مشفرة وآمنة</Text>
-          </View>
-
-          <View style={styles.infoBox}>
             <Text style={styles.infoIcon}>🛡️</Text>
             <Text style={styles.infoTitle}>حماية</Text>
             <Text style={styles.infoText}>جلسات آمنة ومنظمة</Text>
@@ -109,6 +100,11 @@ export default function DoctorSafeSpaceScreen() {
     </SafeAreaView>
   );
 }
+
+const rtlText = {
+  textAlign: "left" as const,
+  writingDirection: "rtl" as const,
+};
 
 const styles = StyleSheet.create({
   safeArea: {
@@ -130,7 +126,7 @@ const styles = StyleSheet.create({
 
   homeButton: {
     position: "absolute",
-    left: 0,
+    right: 0,
     top: 0,
     width: 44,
     height: 44,
@@ -162,8 +158,8 @@ const styles = StyleSheet.create({
     marginTop: 10,
     color: "#CBD5E1",
     fontSize: 15,
-    textAlign: "center",
     lineHeight: 24,
+    ...rtlText,
   },
 
   line: {
@@ -188,7 +184,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#1B2E68",
     alignItems: "center",
     justifyContent: "center",
-    alignSelf: "flex-end",
+    alignSelf: "flex-start",
     marginBottom: 14,
   },
 
@@ -200,16 +196,16 @@ const styles = StyleSheet.create({
     color: "#FFFFFF",
     fontSize: 22,
     fontWeight: "900",
-    textAlign: "right",
     marginBottom: 8,
+    ...rtlText,
   },
 
   cardDesc: {
     color: "#CBD5E1",
     fontSize: 15,
-    textAlign: "right",
     lineHeight: 24,
     marginBottom: 18,
+    ...rtlText,
   },
 
   actionButton: {
@@ -242,6 +238,7 @@ const styles = StyleSheet.create({
   quoteText: {
     color: "#FFFFFF",
     textAlign: "center",
+    writingDirection: "rtl",
     lineHeight: 28,
     fontSize: 16,
     marginTop: 6,
@@ -252,16 +249,20 @@ const styles = StyleSheet.create({
     marginTop: 12,
   },
 
+  infoColumn: {
+    flexDirection: "column",
+    gap: 12,
+  },
+
   infoRow: {
     flexDirection: "row-reverse",
     gap: 10,
   },
-
   infoBox: {
-    flex: 1,
+    width: "49%",
     backgroundColor: "#10204F",
     borderRadius: 18,
-    paddingVertical: 18,
+    paddingVertical: 20,
     alignItems: "center",
   },
 
@@ -281,5 +282,6 @@ const styles = StyleSheet.create({
     color: "#CBD5E1",
     fontSize: 11,
     textAlign: "center",
+    writingDirection: "rtl",
   },
 });

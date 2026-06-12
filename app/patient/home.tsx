@@ -13,7 +13,6 @@ import {
 } from "react-native";
 
 import { avatars } from "../../constants/avatars";
-import { Colors } from "../../constants/colors";
 
 export default function HomeScreen() {
   const [nickname, setNickname] = useState("مستخدم");
@@ -39,239 +38,404 @@ export default function HomeScreen() {
 
   const selectedAvatar = avatars.find((item) => item.id === avatarId) ?? null;
 
-  return (
-    <ScrollView
-      contentContainerStyle={styles.container}
-      showsVerticalScrollIndicator={false}
-    >
-      <View style={styles.headerRow}>
-        <TouchableOpacity
-          style={styles.avatarButton}
-          onPress={() => router.push("/patient/profile" as any)}
-          activeOpacity={0.85}
-        >
-          {selectedAvatar ? (
-            <Image source={selectedAvatar.source} style={styles.avatarImage} />
-          ) : (
-            <Text style={styles.avatarFallback}>👤</Text>
-          )}
-        </TouchableOpacity>
+  const cards = [
+    {
+      title: "جلساتي",
+      desc: "متابعة الجلسات والمواعيد",
+      icon: "calendar-outline",
+      route: "/patient/my-sessions",
+    },
+    {
+      title: "دورات",
+      desc: "محتوى تدريبي وتوعوي",
+      icon: "school-outline",
+      route: "/patient/courses",
+    },
+    {
+      title: "خطط علاجية",
+      desc: "باقات علاجية تناسب احتياجك",
+      icon: "clipboard-outline",
+      route: "/patient/treatment_plans",
+    },
+    {
+      title: "تمارين نفسية",
+      desc: "تمارين للاسترخاء والتنظيم",
+      icon: "leaf-outline",
+      route: "/patient/exercises",
+    },
+    {
+      title: "انيس",
+      desc: "محادثة ذكية للدعم",
+      icon: "chatbubble-ellipses-outline",
+      route: "/patient/ai-chat",
+    },
+    {
+      title: "اختيار دكتور",
+      desc: "تصفح المعالجين واختر الأنسب",
+      icon: "medical-outline",
+      route: "/patient/choose-doctor",
+    },
+  ];
 
-        <View style={styles.headerTextBox}>
-          <Text style={styles.title}>مرحبًا، {nickname}</Text>
-          <Text style={styles.subtitle}>كيف تشعر اليوم؟</Text>
+  return (
+    <LinearGradient
+      colors={["#FFFFFF", "#F8F3FF", "#F1E8FF"]}
+      style={styles.screen}
+    >
+      <View style={styles.topCircle} />
+      <View style={styles.sideCircle} />
+
+      <ScrollView
+        contentContainerStyle={styles.container}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.headerRow}>
+          <TouchableOpacity
+            style={styles.avatarButton}
+            onPress={() => router.push("/patient/profile" as any)}
+            activeOpacity={0.85}
+          >
+            {selectedAvatar ? (
+              <Image
+                source={selectedAvatar.source}
+                style={styles.avatarImage}
+              />
+            ) : (
+              <Ionicons name="person" size={30} color="#9B7AE5" />
+            )}
+          </TouchableOpacity>
+
+          <View style={styles.headerTextBox}>
+            <Text style={styles.title}>مرحباً، {nickname}</Text>
+            <Text style={styles.subtitle}>كيف تشعر اليوم؟</Text>
+          </View>
+
+          <View style={styles.headerActions}>
+            <TouchableOpacity
+              style={styles.settingsButton}
+              onPress={() => router.push("/notifications" as any)}
+              activeOpacity={0.85}
+            >
+              <Ionicons
+                name="notifications-outline"
+                size={24}
+                color="#7B5CD6"
+              />
+              <View style={styles.notificationDot} />
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.settingsButton}
+              onPress={() => router.push("/patient/settings" as any)}
+              activeOpacity={0.85}
+            >
+              <Ionicons name="settings-outline" size={24} color="#7B5CD6" />
+            </TouchableOpacity>
+          </View>
         </View>
 
         <TouchableOpacity
-          style={styles.settingsButton}
-          onPress={() => router.push("/patient/settings" as any)}
-          activeOpacity={0.85}
+          onPress={() => router.push("/patient/safe-space" as any)}
+          activeOpacity={0.9}
         >
-          <Ionicons
-            name="settings-outline"
-            size={24}
-            color={Colors.light.primary}
-          />
-        </TouchableOpacity>
-      </View>
+          <LinearGradient
+            colors={["#9B7AE5", "#7B5CD6"]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={styles.safeCard}
+          >
+            <View style={styles.safeIconBox}>
+              <Ionicons
+                name="shield-checkmark-outline"
+                size={34}
+                color="#FFFFFF"
+              />
+            </View>
 
-      <TouchableOpacity
-        onPress={() => router.push("/patient/safe-space" as any)}
-        activeOpacity={0.9}
-      >
-        <LinearGradient
-          colors={[Colors.light.primary, Colors.light.primaryDark]}
-          style={styles.safeCard}
-        >
-          <Text style={styles.safeTitle}>المساحة الآمنة</Text>
-          <Text style={styles.safeDesc}>
-            تحدث بحرية وبدون أي حكم، نحن هنا لنستمع لك
-          </Text>
-        </LinearGradient>
-      </TouchableOpacity>
+            <View style={styles.safeTextBox}>
+              <Text style={styles.safeTitle}>المساحة الآمنة</Text>
+              <Text style={styles.safeDesc}>
+                تحدث بحرية وبدون أي حكم، نحن هنا لنستمع لك
+              </Text>
+            </View>
 
-      <Text style={styles.sectionTitle}>استكشف</Text>
-
-      <View style={styles.grid}>
-        <TouchableOpacity
-          style={styles.card}
-          onPress={() => router.push("/patient/my-sessions" as any)}
-          activeOpacity={0.85}
-        >
-          <Text style={styles.cardTitle}>جلساتي</Text>
-          <Text style={styles.cardDesc}>متابعة الجلسات والمواعيد</Text>
+            <View style={styles.safeDecor} />
+          </LinearGradient>
         </TouchableOpacity>
 
-        <TouchableOpacity
-          style={styles.card}
-          onPress={() => router.push("/patient/courses" as any)}
-          activeOpacity={0.85}
-        >
-          <Text style={styles.cardTitle}>دورات</Text>
-          <Text style={styles.cardDesc}>محتوى تدريبي وتوعوي</Text>
-        </TouchableOpacity>
-      </View>
+        <View style={styles.sectionHeader}>
+          <Text style={styles.sectionTitle}>استكشف</Text>
+          <View style={styles.sectionLine} />
+        </View>
 
-      <View style={styles.grid}>
-        <TouchableOpacity
-          style={styles.card}
-          onPress={() => router.push("/patient/treatment_plans" as any)}
-          activeOpacity={0.85}
-        >
-          <Text style={styles.cardTitle}>خطط علاجية</Text>
-          <Text style={styles.cardDesc}>
-            باقات علاجية متكاملة تناسب احتياجك
-          </Text>
-        </TouchableOpacity>
-      </View>
+        <View style={styles.grid}>
+          {cards.map((card, index) => (
+            <TouchableOpacity
+              key={index}
+              style={styles.card}
+              onPress={() => router.push(card.route as any)}
+              activeOpacity={0.85}
+            >
+              <View style={styles.cardInner}>
+                <View style={styles.cardIconBox}>
+                  <Ionicons name={card.icon as any} size={25} color="#7B5CD6" />
+                </View>
 
-      <View style={styles.grid}>
-        <TouchableOpacity
-          style={styles.card}
-          onPress={() => router.push("/patient/exercises" as any)}
-          activeOpacity={0.85}
-        >
-          <Text style={styles.cardTitle}>تمارين نفسية</Text>
-          <Text style={styles.cardDesc}>
-            تمارين تساعد على الاسترخاء والتنظيم
-          </Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={styles.card}
-          onPress={() => router.push("/patient/ai-chat" as any)}
-          activeOpacity={0.85}
-        >
-          <Text style={styles.cardTitle}>انيس</Text>
-          <Text style={styles.cardDesc}>AI Chat</Text>
-        </TouchableOpacity>
-      </View>
-
-      <View style={styles.grid}>
-        <TouchableOpacity
-          style={[styles.card, styles.fullWidthCard]}
-          onPress={() => router.push("/patient/choose-doctor" as any)}
-          activeOpacity={0.85}
-        >
-          <Text style={styles.cardTitle}>اختيار دكتور</Text>
-          <Text style={styles.cardDesc}>
-            تصفح المعالجين واختر الطبيب الأنسب لاحتياجك
-          </Text>
-        </TouchableOpacity>
-      </View>
-    </ScrollView>
+                <Text style={styles.cardTitle}>{card.title}</Text>
+                <Text style={styles.cardDesc} numberOfLines={3}>
+                  {card.desc}
+                </Text>
+              </View>
+            </TouchableOpacity>
+          ))}
+        </View>
+      </ScrollView>
+    </LinearGradient>
   );
 }
 
+const rtlText = {
+  textAlign: "right" as const,
+  writingDirection: "rtl" as const,
+};
+
 const styles = StyleSheet.create({
-  container: {
-    padding: 24,
-    backgroundColor: Colors.light.background,
-    flexGrow: 1,
+  screen: {
+    flex: 1,
   },
+
+  container: {
+    paddingHorizontal: 22,
+    paddingTop: 50,
+    paddingBottom: 34,
+  },
+
+  topCircle: {
+    position: "absolute",
+    top: -90,
+    right: -80,
+    width: 220,
+    height: 220,
+    borderRadius: 110,
+    backgroundColor: "#E6D8FF",
+    opacity: 0.65,
+  },
+
+  sideCircle: {
+    position: "absolute",
+    top: 245,
+    left: -70,
+    width: 130,
+    height: 130,
+    borderRadius: 65,
+    backgroundColor: "#F0E6FF",
+    opacity: 0.9,
+  },
+
   headerRow: {
-    marginTop: 26,
-    marginBottom: 22,
     flexDirection: "row-reverse",
     alignItems: "center",
-    gap: 14,
+    marginBottom: 22,
+    gap: 12,
   },
+
   avatarButton: {
-    width: 58,
-    height: 58,
-    borderRadius: 29,
-    backgroundColor: "#F3EDFC",
-    borderWidth: 1,
-    borderColor: Colors.light.border,
+    width: 62,
+    height: 62,
+    borderRadius: 31,
+    backgroundColor: "#F0E6FF",
+    borderWidth: 2,
+    borderColor: "#CDBCF5",
     alignItems: "center",
     justifyContent: "center",
     overflow: "hidden",
   },
+
   avatarImage: {
     width: "100%",
     height: "100%",
     resizeMode: "cover",
   },
-  avatarFallback: {
-    fontSize: 28,
-  },
+
   headerTextBox: {
     flex: 1,
+    alignItems: "flex-end",
   },
+
   title: {
     fontSize: 24,
-    fontWeight: "800",
-    color: Colors.light.text,
-    textAlign: "right",
+    fontWeight: "900",
+    color: "#2D0B64",
+    ...rtlText,
   },
+
   subtitle: {
     marginTop: 4,
     fontSize: 15,
-    color: Colors.light.subtext,
-    textAlign: "right",
+    color: "#4B5563",
+    ...rtlText,
   },
+
   settingsButton: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    backgroundColor: "#F3EDFC",
-    borderWidth: 1,
-    borderColor: Colors.light.border,
+    width: 52,
+    height: 52,
+    borderRadius: 20,
+    backgroundColor: "#FFFFFF",
     alignItems: "center",
     justifyContent: "center",
+    shadowColor: "#7C3AED",
+    shadowOpacity: 0.1,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 5 },
+    elevation: 4,
   },
+  headerActions: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+  },
+
+  notificationDot: {
+    position: "absolute",
+    top: 10,
+    right: 12,
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: "#7B5CD6",
+  },
+
   safeCard: {
-    borderRadius: 26,
-    padding: 24,
-    marginBottom: 30,
+    height: 132,
+    borderRadius: 28,
+    padding: 18,
+    marginBottom: 24,
+    overflow: "hidden",
+    flexDirection: "row-reverse",
+    alignItems: "center",
+    shadowColor: "#7C3AED",
+    shadowOpacity: 0.2,
+    shadowRadius: 16,
+    shadowOffset: { width: 0, height: 8 },
+    elevation: 7,
   },
+
+  safeIconBox: {
+    width: 58,
+    height: 58,
+    borderRadius: 20,
+    backgroundColor: "rgba(255,255,255,0.18)",
+    alignItems: "center",
+    justifyContent: "center",
+    marginLeft: 14,
+  },
+
+  safeTextBox: {
+    flex: 1,
+    alignItems: "flex-end",
+  },
+
   safeTitle: {
     color: "#FFFFFF",
-    fontSize: 20,
-    fontWeight: "800",
-    marginBottom: 6,
-    textAlign: "right",
+    fontSize: 22,
+    fontWeight: "900",
+    marginBottom: 7,
+    ...rtlText,
   },
+
   safeDesc: {
     color: "#F5EEFF",
     fontSize: 14,
     lineHeight: 22,
-    textAlign: "right",
+    ...rtlText,
   },
-  sectionTitle: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: Colors.light.text,
+
+  safeDecor: {
+    position: "absolute",
+    bottom: -45,
+    left: -35,
+    width: 150,
+    height: 100,
+    borderRadius: 75,
+    backgroundColor: "rgba(255,255,255,0.13)",
+  },
+
+  sectionHeader: {
+    alignItems: "flex-end",
     marginBottom: 14,
-    textAlign: "right",
   },
+
+  sectionTitle: {
+    fontSize: 22,
+    fontWeight: "900",
+    color: "#2D0B64",
+    ...rtlText,
+  },
+
+  sectionLine: {
+    width: 52,
+    height: 3,
+    borderRadius: 10,
+    backgroundColor: "#9B7AE5",
+    marginTop: 7,
+  },
+
   grid: {
     flexDirection: "row-reverse",
-    gap: 12,
-    marginBottom: 12,
+    flexWrap: "wrap",
+    justifyContent: "space-between",
+    rowGap: 12,
   },
+
   card: {
-    flex: 1,
+    width: "48%",
+    height: 100,
     backgroundColor: "#FFFFFF",
-    padding: 18,
-    borderRadius: 20,
+    borderRadius: 22,
+    padding: 14,
     borderWidth: 1,
-    borderColor: Colors.light.border,
+    borderColor: "#EFE3FF",
+    shadowColor: "#7C3AED",
+    shadowOpacity: 0.08,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 5 },
+    elevation: 4,
+    minHeight: 145,
+    direction: "rtl",
+    alignItems: "flex-start",
   },
-  fullWidthCard: {
-    flex: 1,
+
+  cardIconBox: {
+    width: 44,
+    height: 44,
+    borderRadius: 16,
+    backgroundColor: "#F0E6FF",
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 10,
+    alignSelf: "flex-start",
   },
+
   cardTitle: {
-    fontSize: 16,
-    fontWeight: "800",
-    color: Colors.light.text,
-    marginBottom: 4,
-    textAlign: "right",
+    fontSize: 17,
+    fontWeight: "900",
+    color: "#2D0B64",
+    marginBottom: 5,
+    width: "100%",
+    textAlign: "left",
+    writingDirection: "rtl",
   },
+
   cardDesc: {
-    fontSize: 13,
-    color: Colors.light.subtext,
-    textAlign: "right",
-    lineHeight: 20,
+    fontSize: 12.5,
+    color: "#4B5563",
+    lineHeight: 18,
+    width: "100%",
+    textAlign: "left",
+    writingDirection: "rtl",
+  },
+  cardInner: {
+    width: "100%",
+    alignItems: "flex-end",
   },
 });

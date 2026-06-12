@@ -146,7 +146,7 @@ export default function PendingRequestsScreen() {
         </View>
 
         {filteredRequests.length === 0 ? (
-          <Text style={styles.emptyText}>لا توجد طلبات في هذا القسم</Text>
+          <Text style={styles.emptyText}>لا توجد طلبات في هذا القسم </Text>
         ) : (
           filteredRequests.map((item, index) => (
             <View key={index} style={styles.card}>
@@ -228,6 +228,10 @@ export default function PendingRequestsScreen() {
     </SafeAreaView>
   );
 }
+const rtlText = {
+  textAlign: "right" as const,
+  writingDirection: "rtl" as const,
+};
 
 const styles = StyleSheet.create({
   container: {
@@ -240,7 +244,7 @@ const styles = StyleSheet.create({
     fontSize: 28,
     fontWeight: "800",
     color: "#0F172A",
-    textAlign: "right",
+    textAlign: "left",
     marginBottom: 20,
   },
 
@@ -249,8 +253,8 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
     gap: 10,
     marginBottom: 16,
+    alignSelf: "flex-start",
   },
-
   filterButton: {
     backgroundColor: "#E2E8F0",
     paddingVertical: 10,
@@ -265,6 +269,8 @@ const styles = StyleSheet.create({
   filterText: {
     color: "#FFFFFF",
     fontWeight: "700",
+    textAlign: "left",
+    writingDirection: "rtl",
   },
 
   statusTabs: {
@@ -326,14 +332,14 @@ const styles = StyleSheet.create({
     fontSize: 17,
     fontWeight: "800",
     color: "#0F172A",
-    textAlign: "right",
+    textAlign: "left",
     marginBottom: 8,
   },
 
   status: {
     fontSize: 14,
     color: "#F59E0B",
-    textAlign: "right",
+    textAlign: "left",
     fontWeight: "700",
   },
 
@@ -368,6 +374,6 @@ const styles = StyleSheet.create({
     color: "#16A34A",
     fontSize: 13,
     fontWeight: "700",
-    textAlign: "right",
+    textAlign: "left",
   },
 });

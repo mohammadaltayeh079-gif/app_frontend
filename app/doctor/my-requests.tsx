@@ -58,7 +58,10 @@ export default function MyRequestsScreen() {
     </SafeAreaView>
   );
 }
-
+const rtlText = {
+  textAlign: "right" as const,
+  writingDirection: "rtl" as const,
+};
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -69,7 +72,7 @@ const styles = StyleSheet.create({
 
   header: {
     marginBottom: 24,
-    alignItems: "flex-end",
+    alignItems: "flex-start",
   },
 
   title: {
@@ -107,7 +110,7 @@ const styles = StyleSheet.create({
   icon: {
     fontSize: 28,
     marginBottom: 10,
-    textAlign: "right",
+    textAlign: "left",
   },
 
   cardTitle: {
@@ -115,13 +118,13 @@ const styles = StyleSheet.create({
     fontWeight: "800",
     color: "#0F172A",
     marginBottom: 6,
-    textAlign: "right",
+    textAlign: "left",
   },
 
   cardDesc: {
     fontSize: 13,
     color: "#64748B",
-    textAlign: "right",
+    textAlign: "left",
     lineHeight: 21,
   },
 
@@ -132,7 +135,7 @@ const styles = StyleSheet.create({
     padding: 16,
     borderWidth: 1,
     borderColor: "#C7D2FE",
-    alignItems: "flex-end",
+    alignItems: "flex-start",
   },
 
   noteTitle: {
@@ -147,6 +150,5 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: "#4338CA",
     lineHeight: 21,
-    textAlign: "right",
   },
 });

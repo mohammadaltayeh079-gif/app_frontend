@@ -1,13 +1,9 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import { useState } from "react";
-import {
-  StyleSheet,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import { Image, StyleSheet, Text, TextInput, View } from "react-native";
+import AppButton from "../components/AppButton";
 
 import API_BASE_URL from "@/services/apiService";
 
@@ -95,38 +91,64 @@ export default function PatientLoginScreen() {
   };
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>تسجيل دخول المستخدم</Text>
+    <LinearGradient
+      colors={["#FFFFFF", "#F8F3FF", "#F1E8FF"]}
+      style={styles.container}
+    >
+      <View style={styles.topCircle} />
+      <View style={styles.sideCircle} />
 
-      <TextInput
-        placeholder="كلمة المرور"
-        style={styles.input}
-        secureTextEntry
-        value={password}
-        onChangeText={(text) => {
-          setPassword(text);
-          if (errorMessage) setErrorMessage("");
-        }}
-        textAlign="right"
+      <Image
+        source={require("../assets/images/ahki-logo.png")}
+        style={styles.logo}
+        resizeMode="contain"
       />
 
-      {errorMessage ? (
-        <View style={styles.errorBox}>
-          <Text style={styles.errorText}>{errorMessage}</Text>
-        </View>
-      ) : null}
+      <Text style={styles.title}>تسجيل دخول المستخدم</Text>
 
-      <TouchableOpacity
-        style={[styles.button, loading && styles.buttonDisabled]}
-        onPress={handleLogin}
-        disabled={loading}
-        activeOpacity={0.85}
-      >
-        <Text style={styles.buttonText}>
-          {loading ? "جاري تسجيل الدخول..." : "دخول"}
-        </Text>
-      </TouchableOpacity>
-    </View>
+      <View style={styles.dividerContainer}>
+        <View style={styles.line} />
+        <Text style={styles.heart}>♥</Text>
+        <View style={styles.line} />
+      </View>
+
+      <Text style={styles.subtitle}>
+        مرحباً بك في احكِ، فضلاً أدخل كلمة المرور للمتابعة.
+      </Text>
+
+      <View style={styles.card}>
+        <Text style={styles.label}>كلمة المرور</Text>
+
+        <TextInput
+          placeholder="أدخل كلمة المرور"
+          placeholderTextColor="#9CA3AF"
+          style={styles.input}
+          secureTextEntry
+          value={password}
+          onChangeText={(text) => {
+            setPassword(text);
+            if (errorMessage) setErrorMessage("");
+          }}
+          textAlign="right"
+        />
+
+        {errorMessage ? (
+          <View style={styles.errorBox}>
+            <Text style={styles.errorText}>{errorMessage}</Text>
+          </View>
+        ) : null}
+
+        <View style={{ marginTop: 10 }}>
+          <AppButton
+            title={loading ? "جاري تسجيل الدخول..." : "دخول"}
+            onPress={handleLogin}
+          />
+        </View>
+      </View>
+
+      <View style={styles.waveOne} />
+      <View style={styles.waveTwo} />
+    </LinearGradient>
   );
 }
 
@@ -137,22 +159,7 @@ const styles = StyleSheet.create({
     padding: 24,
     backgroundColor: "#fff",
   },
-  title: {
-    fontSize: 30,
-    fontWeight: "bold",
-    color: "#7C3AED",
-    marginBottom: 30,
-    textAlign: "center",
-  },
-  input: {
-    borderWidth: 1,
-    borderColor: "#DDD",
-    borderRadius: 14,
-    padding: 16,
-    marginBottom: 12,
-    fontSize: 16,
-    textAlign: "right",
-  },
+
   errorBox: {
     backgroundColor: "#FEF2F2",
     borderWidth: 1,
@@ -168,19 +175,121 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     textAlign: "right",
   },
-  button: {
-    backgroundColor: "#7C3AED",
-    padding: 18,
-    borderRadius: 16,
-    marginTop: 10,
+
+  logo: {
+    width: 330,
+    height: 150,
+    marginTop: 50,
+    marginBottom: 10,
   },
-  buttonDisabled: {
-    opacity: 0.7,
-  },
-  buttonText: {
-    color: "#fff",
+
+  title: {
+    fontSize: 32,
+    fontWeight: "900",
+    color: "#2D0B64",
     textAlign: "center",
+  },
+
+  dividerContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    marginVertical: 12,
+  },
+
+  line: {
+    width: 60,
+    height: 1.5,
+    backgroundColor: "#D8C2FF",
+  },
+
+  heart: {
+    marginHorizontal: 10,
+    color: "#9B7AE5",
+    fontSize: 16,
+  },
+
+  subtitle: {
+    textAlign: "center",
+    color: "#4B5563",
+    fontSize: 16,
+    marginBottom: 25,
+    paddingHorizontal: 25,
+  },
+
+  card: {
+    width: "100%",
+    backgroundColor: "#FFFFFF",
+    borderRadius: 28,
+    padding: 22,
+    shadowColor: "#7C3AED",
+    shadowOpacity: 0.12,
+    shadowRadius: 18,
+    shadowOffset: { width: 0, height: 8 },
+    elevation: 8,
+  },
+
+  label: {
     fontSize: 18,
-    fontWeight: "bold",
+    fontWeight: "800",
+    color: "#2D0B64",
+    textAlign: "right",
+    marginBottom: 12,
+  },
+
+  input: {
+    height: 58,
+    borderWidth: 1,
+    borderColor: "#E5D9FF",
+    borderRadius: 18,
+    paddingHorizontal: 18,
+    color: "#000",
+    backgroundColor: "#FFF",
+    marginBottom: 14,
+  },
+
+  topCircle: {
+    position: "absolute",
+    top: -70,
+    right: -70,
+    width: 200,
+    height: 200,
+    borderRadius: 100,
+    backgroundColor: "#E9D8FD",
+  },
+
+  sideCircle: {
+    position: "absolute",
+    top: 220,
+    left: -50,
+    width: 120,
+    height: 120,
+    borderRadius: 60,
+    backgroundColor: "#F3E8FF",
+  },
+
+  waveOne: {
+    position: "absolute",
+    bottom: -100,
+    left: -80,
+    width: 500,
+    height: 200,
+    borderTopLeftRadius: 250,
+    borderTopRightRadius: 250,
+    backgroundColor: "#EADFFF",
+    transform: [{ rotate: "8deg" }],
+  },
+
+  waveTwo: {
+    position: "absolute",
+    bottom: -130,
+    right: -120,
+    width: 550,
+    height: 230,
+    borderTopLeftRadius: 275,
+    borderTopRightRadius: 275,
+    backgroundColor: "#D8C2FF",
+    opacity: 0.7,
+    transform: [{ rotate: "-10deg" }],
   },
 });

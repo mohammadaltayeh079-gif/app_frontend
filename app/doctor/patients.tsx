@@ -282,18 +282,10 @@ export default function DoctorPatientsScreen() {
             </View>
           )}
         </ScrollView>
-
-        <TouchableOpacity
-          style={styles.backButton}
-          onPress={() => router.back()}
-        >
-          <Text style={styles.backButtonText}>العودة</Text>
-        </TouchableOpacity>
       </View>
     </SafeAreaView>
   );
 }
-
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
@@ -315,7 +307,7 @@ const styles = StyleSheet.create({
 
   header: {
     marginBottom: 20,
-    alignItems: "center",
+    alignItems: "flex-start",
   },
 
   title: {
@@ -323,7 +315,8 @@ const styles = StyleSheet.create({
     fontWeight: "800",
     color: "#0F172A",
     textAlign: "center",
-    marginBottom: 6,
+    marginBottom: 15,
+    marginTop: 30,
   },
 
   subtitle: {
@@ -342,7 +335,9 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     paddingHorizontal: 24,
     alignItems: "center",
-    minWidth: 130,
+    justifyContent: "center",
+    alignSelf: "center",
+    width: "100%",
   },
 
   countNumber: {
@@ -350,12 +345,14 @@ const styles = StyleSheet.create({
     fontWeight: "800",
     color: "#7C3AED",
     marginBottom: 4,
+    textAlign: "center",
   },
 
   countLabel: {
     fontSize: 13,
     color: "#475569",
     fontWeight: "700",
+    textAlign: "center",
   },
 
   scrollContent: {
@@ -408,6 +405,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: "#64748B",
     marginTop: 4,
+    textAlign: "right",
   },
 
   arrow: {
@@ -487,25 +485,28 @@ const styles = StyleSheet.create({
   },
 
   emptyContainer: {
-    paddingVertical: 80,
+    width: "100%",
+    alignSelf: "center",
+    backgroundColor: "#FFFFFF",
+    borderWidth: 1,
+    borderColor: "#E2E8F0",
+    borderRadius: 18,
+    paddingVertical: 20,
+    paddingHorizontal: 16,
     alignItems: "center",
+    justifyContent: "center",
   },
 
   emptyText: {
     fontSize: 15,
     color: "#64748B",
     fontWeight: "600",
+    textAlign: "center",
   },
 
   backButton: {
     alignItems: "center",
     paddingVertical: 14,
     marginTop: 6,
-  },
-
-  backButtonText: {
-    fontSize: 14,
-    color: "#475569",
-    fontWeight: "700",
   },
 });

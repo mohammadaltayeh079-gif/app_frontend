@@ -194,7 +194,7 @@ export default function DoctorLoginScreen() {
                 setEmail(text);
                 if (errorMessage) setErrorMessage("");
               }}
-              textAlign="right"
+              textAlign="left"
               keyboardType="email-address"
               autoCapitalize="none"
             />
@@ -210,7 +210,7 @@ export default function DoctorLoginScreen() {
                 if (errorMessage) setErrorMessage("");
               }}
               secureTextEntry
-              textAlign="right"
+              textAlign="left"
             />
 
             {errorMessage ? (
@@ -460,7 +460,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: "700",
     color: "#2E1065",
-    textAlign: "right",
+    textAlign: "left",
     marginBottom: 8,
   },
   input: {

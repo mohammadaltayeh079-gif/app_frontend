@@ -1,30 +1,118 @@
+import API_BASE_URL from "@/services/apiService";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { router } from "expo-router";
 import { useState } from "react";
 import {
+  ActivityIndicator,
   SafeAreaView,
   StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
 } from "react-native";
+
+import AppAlert from "../../components/AppAlert";
 import BackButton from "../../components/BackButton";
 
-export default function ChangePasswordScreen() {
+export default function DoctorChangePasswordScreen() {
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleSave = () => {
-    alert("سيتم ربطها بالباك إند لاحقاً");
+  const [alertVisible, setAlertVisible] = useState(false);
+  const [alertTitle, setAlertTitle] = useState("");
+  const [alertMessage, setAlertMessage] = useState("");
+  const [goBackAfterAlert, setGoBackAfterAlert] = useState(false);
+
+  const showMessage = (
+    title: string,
+    message: string,
+    shouldGoBack = false,
+  ) => {
+    setAlertTitle(title);
+    setAlertMessage(message);
+    setGoBackAfterAlert(shouldGoBack);
+    setAlertVisible(true);
+  };
+
+  const closeAlert = () => {
+    setAlertVisible(false);
+
+    if (goBackAfterAlert) {
+      setGoBackAfterAlert(false);
+      router.back();
+    }
+  };
+
+  const handleSave = async () => {
+    if (!currentPassword || !newPassword || !confirmPassword) {
+      showMessage("تنبيه", "يرجى تعبئة جميع الحقول");
+      return;
+    }
+
+    if (newPassword.length < 8) {
+      showMessage("تنبيه", "كلمة المرور الجديدة يجب أن تكون 8 أحرف على الأقل");
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+      showMessage("تنبيه", "كلمة المرور الجديدة غير متطابقة");
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+      const doctorId = await AsyncStorage.getItem("doctorId");
+
+      if (!doctorId) {
+        showMessage("خطأ", "لم يتم العثور على معرف الدكتور");
+        return;
+      }
+
+      const response = await fetch(
+        `${API_BASE_URL}/Doctor/change-password/${doctorId}`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            "ngrok-skip-browser-warning": "true",
+          },
+          body: JSON.stringify({
+            currentPassword,
+            newPassword,
+            confirmPassword,
+          }),
+        },
+      );
+
+      const message = await response.text();
+
+      if (!response.ok) {
+        showMessage("فشل", message || "فشل تغيير كلمة المرور");
+        return;
+      }
+
+      showMessage("تم", message || "تم تغيير كلمة المرور بنجاح", true);
+    } catch (error) {
+      console.log("CHANGE PASSWORD ERROR:", error);
+      showMessage("خطأ", "حدث خطأ أثناء تغيير كلمة المرور");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
     <SafeAreaView style={styles.container}>
       <BackButton />
+
       <Text style={styles.title}>تغيير كلمة المرور</Text>
 
       <TextInput
         style={styles.input}
         placeholder="كلمة المرور الحالية"
+        placeholderTextColor="#94A3B8"
         secureTextEntry
         value={currentPassword}
         onChangeText={setCurrentPassword}
@@ -33,6 +121,7 @@ export default function ChangePasswordScreen() {
       <TextInput
         style={styles.input}
         placeholder="كلمة المرور الجديدة"
+        placeholderTextColor="#94A3B8"
         secureTextEntry
         value={newPassword}
         onChangeText={setNewPassword}
@@ -41,14 +130,31 @@ export default function ChangePasswordScreen() {
       <TextInput
         style={styles.input}
         placeholder="تأكيد كلمة المرور الجديدة"
+        placeholderTextColor="#94A3B8"
         secureTextEntry
         value={confirmPassword}
         onChangeText={setConfirmPassword}
       />
 
-      <TouchableOpacity style={styles.button} onPress={handleSave}>
-        <Text style={styles.buttonText}>حفظ</Text>
+      <TouchableOpacity
+        style={[styles.button, loading && styles.buttonDisabled]}
+        onPress={handleSave}
+        disabled={loading}
+      >
+        {loading ? (
+          <ActivityIndicator color="#FFFFFF" />
+        ) : (
+          <Text style={styles.buttonText}>حفظ</Text>
+        )}
       </TouchableOpacity>
+
+      <AppAlert
+        visible={alertVisible}
+        title={alertTitle}
+        message={alertMessage}
+        buttonText="حسنًا"
+        onClose={closeAlert}
+      />
     </SafeAreaView>
   );
 }
@@ -57,31 +163,55 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#0F172A",
-    padding: 20,
+    paddingHorizontal: 20,
+    paddingTop: 20,
   },
+
   title: {
-    color: "#fff",
-    fontSize: 26,
-    fontWeight: "bold",
-    marginBottom: 25,
+    color: "#FFFFFF",
+    fontSize: 30,
+    fontWeight: "800",
     textAlign: "center",
+    marginTop: 45,
+    marginBottom: 30,
   },
+
   input: {
-    backgroundColor: "#fff",
-    borderRadius: 12,
-    padding: 15,
+    backgroundColor: "#1E293B",
+    borderWidth: 1,
+    borderColor: "#334155",
+    borderRadius: 18,
+    paddingHorizontal: 18,
+    paddingVertical: 16,
     marginBottom: 15,
+    color: "#FFFFFF",
+    textAlign: "right",
+    fontSize: 16,
   },
+
   button: {
     backgroundColor: "#7C3AED",
-    padding: 16,
-    borderRadius: 12,
-    marginTop: 10,
+    height: 58,
+    borderRadius: 18,
+    justifyContent: "center",
+    alignItems: "center",
+    marginTop: 15,
+    shadowColor: "#7C3AED",
+    shadowOffset: {
+      width: 0,
+      height: 6,
+    },
+    shadowOpacity: 0.35,
+    shadowRadius: 10,
+    elevation: 8,
   },
+
   buttonText: {
-    color: "#fff",
-    textAlign: "center",
-    fontWeight: "bold",
-    fontSize: 16,
+    color: "#FFFFFF",
+    fontSize: 18,
+    fontWeight: "700",
+  },
+  buttonDisabled: {
+    opacity: 0.7,
   },
 });

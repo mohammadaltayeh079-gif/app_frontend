@@ -1,7 +1,9 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router, useLocalSearchParams } from "expo-router";
+import * as WebBrowser from "expo-web-browser";
 import { useState } from "react";
 import {
+  ActivityIndicator,
   SafeAreaView,
   StyleSheet,
   Text,
@@ -11,6 +13,8 @@ import {
 
 import AppAlert from "../../components/AppAlert";
 import API_BASE_URL from "../../services/api";
+
+WebBrowser.maybeCompleteAuthSession();
 
 export default function PaymentScreen() {
   const {
@@ -32,6 +36,8 @@ export default function PaymentScreen() {
     title?: string;
     price?: string;
   }>();
+
+  const [loading, setLoading] = useState(false);
 
   const [alertVisible, setAlertVisible] = useState(false);
   const [alertTitle, setAlertTitle] = useState("");
@@ -63,98 +69,28 @@ export default function PaymentScreen() {
     router.replace("/patient/home" as any);
   };
 
-  const handlePayment = async () => {
-    try {
-      const savedPatientId = await AsyncStorage.getItem("patientId");
+  const getPaymentAmount = () => {
+    const parsedPrice = Number(price);
+    return parsedPrice && !Number.isNaN(parsedPrice) ? parsedPrice : 10;
+  };
 
-      if (!savedPatientId) {
-        showMessage("خطأ", "لم يتم العثور على بيانات المريض");
+  const completeRealActionAfterPayment = async () => {
+    const savedPatientId = await AsyncStorage.getItem("patientId");
+
+    if (!savedPatientId) {
+      showMessage("خطأ", "لم يتم العثور على بيانات المريض");
+      return;
+    }
+
+    if (type === "course") {
+      const finalCourseId = Number(courseId);
+
+      if (!finalCourseId || Number.isNaN(finalCourseId)) {
+        showMessage("خطأ", "رقم الدورة غير موجود");
         return;
       }
 
-      if (type === "course") {
-        const finalCourseId = Number(courseId);
-
-        if (!finalCourseId || Number.isNaN(finalCourseId)) {
-          showMessage("خطأ", "رقم الدورة غير موجود");
-          return;
-        }
-
-        const response = await fetch(
-          `${API_BASE_URL}/CourseEnrollment/enroll`,
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "ngrok-skip-browser-warning": "true",
-            },
-            body: JSON.stringify({
-              patientId: Number(savedPatientId),
-              courseId: finalCourseId,
-            }),
-          },
-        );
-
-        const text = await response.text();
-
-        console.log("COURSE ENROLL STATUS:", response.status);
-        console.log("COURSE ENROLL RESPONSE:", text);
-
-        if (!response.ok) {
-          showMessage("خطأ", text || "فشل الاشتراك بالدورة");
-          return;
-        }
-
-        showMessage("تم", "تم الاشتراك بالدورة بنجاح", goHome);
-        return;
-      }
-
-      if (type === "plan") {
-        const finalPlanId = Number(planId);
-        const finalPatientId = Number(savedPatientId);
-
-        if (!finalPlanId || Number.isNaN(finalPlanId)) {
-          showMessage("خطأ", "رقم الخطة غير موجود");
-          return;
-        }
-
-        const response = await fetch(
-          `${API_BASE_URL}/TreatmentPlan/subscribe`,
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "ngrok-skip-browser-warning": "true",
-            },
-            body: JSON.stringify({
-              patientId: finalPatientId,
-              planId: finalPlanId,
-            }),
-          },
-        );
-
-        const text = await response.text();
-
-        console.log("PLAN SUBSCRIPTION STATUS:", response.status);
-        console.log("PLAN SUBSCRIPTION RESPONSE:", text);
-
-        if (!response.ok) {
-          showMessage("خطأ", text || "فشل الاشتراك بالخطة");
-          return;
-        }
-
-        showMessage("تم", "تم الاشتراك بالخطة العلاجية بنجاح", goHome);
-        return;
-      }
-
-      const finalDoctorId = Number(doctorId);
-
-      if (!finalDoctorId || Number.isNaN(finalDoctorId)) {
-        showMessage("خطأ", "رقم الدكتور غير موجود");
-        return;
-      }
-
-      const response = await fetch(`${API_BASE_URL}/Chat/open`, {
+      const response = await fetch(`${API_BASE_URL}/CourseEnrollment/enroll`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -162,28 +98,156 @@ export default function PaymentScreen() {
         },
         body: JSON.stringify({
           patientId: Number(savedPatientId),
-          doctorId: finalDoctorId,
+          courseId: finalCourseId,
         }),
       });
 
       const text = await response.text();
 
-      console.log("OPEN CHAT STATUS:", response.status);
-      console.log("OPEN CHAT RESPONSE:", text);
+      if (!response.ok) {
+        showMessage("خطأ", text || "فشل الاشتراك بالدورة");
+        return;
+      }
+
+      showMessage("تم الدفع بنجاح", "تم الاشتراك بالدورة بنجاح", goHome);
+      return;
+    }
+
+    if (type === "plan") {
+      const finalPlanId = Number(planId);
+
+      if (!finalPlanId || Number.isNaN(finalPlanId)) {
+        showMessage("خطأ", "رقم الخطة غير موجود");
+        return;
+      }
+
+      const response = await fetch(`${API_BASE_URL}/TreatmentPlan/subscribe`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "ngrok-skip-browser-warning": "true",
+        },
+        body: JSON.stringify({
+          patientId: Number(savedPatientId),
+          planId: finalPlanId,
+        }),
+      });
+
+      const text = await response.text();
 
       if (!response.ok) {
-        showMessage("خطأ", text || "فشل فتح المحادثة");
+        showMessage("خطأ", text || "فشل الاشتراك بالخطة");
         return;
       }
 
       showMessage(
         "تم الدفع بنجاح",
-        "تم اختيار الدكتور بنجاح.\n\nيرجى التوجه إلى Safe Space ثم الدخول إلى الشات للتواصل مع الدكتور وتحديد موعد الجلسة.",
-        () => router.replace("/patient/safe-space" as any),
+        "تم الاشتراك بالخطة العلاجية بنجاح",
+        goHome,
       );
+      return;
+    }
+
+    const finalDoctorId = Number(doctorId);
+
+    if (!finalDoctorId || Number.isNaN(finalDoctorId)) {
+      showMessage("خطأ", "رقم الدكتور غير موجود");
+      return;
+    }
+
+    const response = await fetch(`${API_BASE_URL}/Chat/open`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "ngrok-skip-browser-warning": "true",
+      },
+      body: JSON.stringify({
+        patientId: Number(savedPatientId),
+        doctorId: finalDoctorId,
+      }),
+    });
+
+    const text = await response.text();
+
+    if (!response.ok) {
+      showMessage("خطأ", text || "فشل فتح المحادثة");
+      return;
+    }
+
+    showMessage(
+      "تم الدفع بنجاح",
+      "تم اختيار الدكتور بنجاح.\n\nيرجى التوجه إلى Safe Space ثم الدخول إلى الشات للتواصل مع الدكتور وتحديد موعد الجلسة.",
+      () => router.replace("/patient/safe-space" as any),
+    );
+  };
+
+  const handlePayment = async () => {
+    try {
+      setLoading(true);
+
+      const createResponse = await fetch(
+        `${API_BASE_URL}/Payment/create-order`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "ngrok-skip-browser-warning": "true",
+          },
+          body: JSON.stringify({
+            amount: getPaymentAmount(),
+            currency: "USD",
+            returnUrl: "ahkiapp54://paypal-success",
+            cancelUrl: "ahkiapp54://paypal-cancel",
+          }),
+        },
+      );
+
+      const createData = await createResponse.json();
+
+      if (
+        !createResponse.ok ||
+        !createData.approvalUrl ||
+        !createData.orderId
+      ) {
+        showMessage("خطأ", "فشل إنشاء عملية الدفع");
+        return;
+      }
+
+      const result = await WebBrowser.openAuthSessionAsync(
+        createData.approvalUrl,
+        "ahkiapp54://paypal-success",
+      );
+
+      if (result.type !== "success") {
+        showMessage("تنبيه", "تم إلغاء عملية الدفع");
+        return;
+      }
+
+      const captureResponse = await fetch(
+        `${API_BASE_URL}/Payment/capture-order/${createData.orderId}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "ngrok-skip-browser-warning": "true",
+          },
+        },
+      );
+
+      const captureText = await captureResponse.text();
+
+      if (!captureResponse.ok) {
+        console.log("CAPTURE ERROR:", captureText);
+        showMessage("خطأ", "فشل تأكيد الدفع");
+        return;
+      }
+
+      await completeRealActionAfterPayment();
     } catch (error) {
-      console.log("PAYMENT ERROR:", error);
+      console.log("PAYPAL PAYMENT ERROR:", error);
       showMessage("خطأ", "حدث خطأ أثناء الدفع");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -201,10 +265,7 @@ export default function PaymentScreen() {
             <Text style={styles.value}>{title}</Text>
 
             <Text style={styles.label}>السعر</Text>
-            <Text style={styles.value}>{price} JD</Text>
-
-            <Text style={styles.label}>رقم الدورة</Text>
-            <Text style={styles.value}>{courseId}</Text>
+            <Text style={styles.value}>{price} USD</Text>
           </>
         ) : isPlanPayment ? (
           <>
@@ -212,10 +273,7 @@ export default function PaymentScreen() {
             <Text style={styles.value}>{title}</Text>
 
             <Text style={styles.label}>السعر</Text>
-            <Text style={styles.value}>{price} JD</Text>
-
-            <Text style={styles.label}>رقم الخطة</Text>
-            <Text style={styles.value}>{planId}</Text>
+            <Text style={styles.value}>{price} USD</Text>
           </>
         ) : (
           <>
@@ -225,16 +283,24 @@ export default function PaymentScreen() {
             <Text style={styles.label}>التخصص</Text>
             <Text style={styles.value}>{specialty}</Text>
 
-            <Text style={styles.label}>رقم الدكتور</Text>
-            <Text style={styles.value}>{doctorId}</Text>
+            <Text style={styles.label}>السعر</Text>
+            <Text style={styles.value}>{price || "10"} USD</Text>
           </>
         )}
 
-        <TouchableOpacity style={styles.payButton} onPress={handlePayment}>
-          <Text style={styles.payText}>الدفع عبر PayPal لاحقًا</Text>
+        <TouchableOpacity
+          style={[styles.payButton, loading && styles.payButtonDisabled]}
+          onPress={handlePayment}
+          disabled={loading}
+        >
+          {loading ? (
+            <ActivityIndicator color="#FFFFFF" />
+          ) : (
+            <Text style={styles.payText}>الدفع عبر PayPal</Text>
+          )}
         </TouchableOpacity>
 
-        <TouchableOpacity onPress={() => router.back()}>
+        <TouchableOpacity onPress={() => router.back()} disabled={loading}>
           <Text style={styles.backText}>رجوع</Text>
         </TouchableOpacity>
       </View>
@@ -290,6 +356,9 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     alignItems: "center",
     marginTop: 28,
+  },
+  payButtonDisabled: {
+    opacity: 0.7,
   },
   payText: {
     color: "#FFFFFF",

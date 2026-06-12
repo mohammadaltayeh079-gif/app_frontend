@@ -8,8 +8,6 @@ export default function AboutScreen() {
         <View style={styles.card}>
           <Text style={styles.appName}>احكِ</Text>
 
-          <Text style={styles.version}>الإصدار 1.0</Text>
-
           <Text style={styles.description}>
             احكِ هو تطبيق يهدف إلى دعم الصحة النفسية وتسهيل الوصول إلى الخدمات
             النفسية بطريقة آمنة وسهلة.
@@ -23,26 +21,28 @@ export default function AboutScreen() {
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>الخدمات المتوفرة</Text>
 
-            <Text style={styles.item}>• التواصل مع المختصين النفسيين</Text>
-            <Text style={styles.item}>• الجلسات الفردية </Text>
-            <Text style={styles.item}>• الخطط العلاجية</Text>
-            <Text style={styles.item}>• الدورات </Text>
-            <Text style={styles.item}>• التمارين النفسية</Text>
-            <Text style={styles.item}>• المساحة الآمنة</Text>
-            <Text style={styles.item}>• المساعد الذكي أنيس</Text>
+            <View style={styles.itemsContainer}>
+              <Text style={styles.item}>• التواصل مع المختصين النفسيين</Text>
+              <Text style={styles.item}>• الجلسات الفردية</Text>
+              <Text style={styles.item}>• الخطط العلاجية</Text>
+              <Text style={styles.item}>• الدورات التدريبية</Text>
+              <Text style={styles.item}>• التمارين النفسية</Text>
+              <Text style={styles.item}>• المساحة الآمنة</Text>
+              <Text style={styles.item}>• المساعد الذكي أنيس</Text>
+            </View>
           </View>
 
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>رسالتنا</Text>
 
-            <Text style={styles.description}>
-              نؤمن بأن الدعم النفسي يجب أن يكون متاحاً للجميع، لذلك تم تصميم
-              احكِ ليكون منصة آمنة وسهلة الاستخدام تساعد الأفراد على الاهتمام
-              بصحتهم النفسية وتحسين جودة حياتهم.
-            </Text>
+            <View style={styles.itemsContainer}>
+              <Text style={styles.description}>
+                نؤمن بأن الدعم النفسي يجب أن يكون متاحاً للجميع، لذلك تم تصميم
+                احكِ ليكون منصة آمنة وسهلة الاستخدام تساعد الأفراد على الاهتمام
+                بصحتهم النفسية وتحسين جودة حياتهم.
+              </Text>
+            </View>
           </View>
-
-          <Text style={styles.footer}>مشروع تخرج - جامعة الحسين بن طلال</Text>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -54,57 +54,76 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "#0F172A",
   },
+
   card: {
-    margin: 20,
+    marginHorizontal: 20,
+    marginTop: 70,
+    marginBottom: 25,
     padding: 24,
     backgroundColor: "#1E293B",
-    borderRadius: 24,
+    borderRadius: 28,
+    borderWidth: 1,
+    borderColor: "#334155",
   },
-  logo: {
-    fontSize: 60,
-    textAlign: "center",
-  },
+
   appName: {
-    fontSize: 30,
-    fontWeight: "bold",
-    color: "#FFFFFF",
+    fontSize: 38,
+    fontWeight: "900",
+    color: "#7C3AED",
     textAlign: "center",
-    marginTop: 10,
   },
+
   version: {
-    color: "#A78BFA",
+    color: "#94A3B8",
     textAlign: "center",
-    marginTop: 6,
+    marginTop: 8,
     marginBottom: 25,
-    fontSize: 14,
+    fontSize: 15,
   },
+
   description: {
     color: "#E2E8F0",
     fontSize: 16,
-    lineHeight: 28,
-    textAlign: "right",
+    lineHeight: 30,
+    textAlign: "left",
+    width: "100%",
     marginBottom: 12,
   },
+
   section: {
-    marginTop: 25,
+    marginTop: 28,
+    backgroundColor: "#0F172A",
+    borderRadius: 18,
+    padding: 18,
+    alignItems: "flex-end",
   },
+
   sectionTitle: {
     color: "#A78BFA",
     fontSize: 20,
-    fontWeight: "bold",
+    fontWeight: "800",
     marginBottom: 15,
     textAlign: "right",
+    writingDirection: "rtl",
   },
+
   item: {
     color: "#FFFFFF",
     fontSize: 16,
-    marginBottom: 10,
-    textAlign: "right",
+    marginBottom: 12,
+    textAlign: "left",
+    width: "100%",
+    lineHeight: 26,
   },
+
   footer: {
-    marginTop: 30,
+    marginTop: 35,
     textAlign: "center",
     color: "#94A3B8",
     fontSize: 14,
+  },
+  itemsContainer: {
+    width: "100%",
+    alignItems: "flex-end",
   },
 });

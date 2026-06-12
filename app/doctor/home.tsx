@@ -1,7 +1,5 @@
 import API_BASE_URL from "@/services/apiService";
-import {
-  getDoctorById
-} from "@/services/doctor";
+import { getDoctorById } from "@/services/doctor";
 import { Ionicons } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router, useLocalSearchParams } from "expo-router";
@@ -98,28 +96,25 @@ export default function DoctorHomeScreen() {
     <SafeAreaView style={styles.container}>
       <ScrollView showsVerticalScrollIndicator={false}>
         <View style={styles.topActions}>
-          <TouchableOpacity style={styles.iconButton}>
-            <Ionicons name="notifications-outline" size={24} color="#111827" />
+          <TouchableOpacity
+            style={styles.circleButton}
+            onPress={() => router.push("/notifications" as any)}
+          >
+            <Ionicons name="notifications-outline" size={22} color="#111827" />
             <View style={styles.notificationDot} />
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={styles.iconButton}
+            style={styles.circleButton}
             onPress={() => router.push("/doctor/settings" as any)}
           >
-            <Ionicons name="settings-outline" size={24} color="#111827" />
+            <Ionicons name="settings-outline" size={22} color="#111827" />
           </TouchableOpacity>
         </View>
 
-        <View style={styles.header}>
-          <View style={styles.headerText}>
-            <Text style={styles.welcomeText}>
-              مرحباً د. {doctor?.fullNameAr || "محمد"}
-            </Text>
-            <Text style={styles.specialtyText}>
-              {doctor?.specialty || "أخصائي علاج نفسي"}
-            </Text>
-          </View>
+        <View style={styles.heroCard}>
+          <View style={styles.heroCircleOne} />
+          <View style={styles.heroCircleTwo} />
 
           <TouchableOpacity
             activeOpacity={0.9}
@@ -137,6 +132,13 @@ export default function DoctorHomeScreen() {
               <View style={styles.onlineDot} />
             </View>
           </TouchableOpacity>
+
+          <View style={styles.heroText}>
+            <Text style={styles.helloText}>مرحباً بك</Text>
+            <Text style={styles.doctorName}>
+              د. {doctor?.fullNameAr || "محمد"}
+            </Text>
+          </View>
         </View>
 
         <TouchableOpacity
@@ -144,50 +146,57 @@ export default function DoctorHomeScreen() {
           activeOpacity={0.9}
           onPress={() => router.push("/doctor/doctor_safe-space" as any)}
         >
-          <View style={styles.safeTextBox}>
+          <View style={styles.safeContent}>
             <Text style={styles.safeTitle}>المساحة الآمنة</Text>
             <Text style={styles.safeDesc}>
-              الدخول إلى الشات، الجلسات الفردية والجماعية ضمن بيئة آمنة
+              إدارة جلساتك ومحادثاتك مع المرضى في بيئة آمنة وسرية
             </Text>
 
-            <View style={styles.safeButton}>
-              <Ionicons name="chevron-back" size={18} color="#5B5CF0" />
-              <Text style={styles.safeButtonText}>دخول الآن</Text>
+            <View style={styles.whiteButton}>
+              <Ionicons name="chevron-back" size={16} color={PURPLE} />
+              <Text style={styles.whiteButtonText}>دخول الآن</Text>
             </View>
           </View>
 
-          <View style={styles.shieldBox}>
-            <Ionicons name="shield-checkmark" size={72} color="#FFFFFF" />
+          <View style={styles.safeIconBox}>
+            <Ionicons name="shield-checkmark" size={48} color="#FFFFFF" />
           </View>
         </TouchableOpacity>
 
-        <View style={styles.statsRow}>
+        <View style={styles.quickGrid}>
           <TouchableOpacity
-            style={styles.statCard}
+            style={styles.quickCard}
+            activeOpacity={0.9}
             onPress={() => router.push("/doctor/patients")}
           >
-            <View style={[styles.statIconBox, styles.greenBox]}>
-              <Ionicons name="people" size={26} color="#10B981" />
+            <View style={styles.quickIcon}>
+              <Ionicons name="people" size={25} color={PURPLE} />
             </View>
-
-            <Text style={styles.statTitle}>المرضى</Text>
-            <Text style={styles.statSub}>يتابعون معك حالياً</Text>
+            <Text style={styles.quickTitle}>المرضى</Text>
+            <Text style={styles.quickSub}>إدارة ومتابعة المرضى</Text>
+            <View style={styles.smallArrow}>
+              <Ionicons name="chevron-back" size={15} color={PURPLE} />
+            </View>
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={styles.statCard}
+            style={styles.quickCard}
+            activeOpacity={0.9}
             onPress={() => router.push("/doctor/doctor_courses" as any)}
           >
-            <View style={[styles.statIconBox, styles.purpleBox]}>
-              <Ionicons name="school" size={26} color="#5B5CF0" />
+            <View style={styles.quickIcon}>
+              <Ionicons name="school" size={25} color={PURPLE} />
             </View>
-
-            <Text style={styles.statTitle}>الدورات</Text>
-            <Text style={styles.statSub}>دورات منشورة</Text>
+            <Text style={styles.quickTitle}>الدورات</Text>
+            <Text style={styles.quickSub}>إنشاء وإدارة الدورات</Text>
+            <View style={styles.smallArrow}>
+              <Ionicons name="chevron-back" size={15} color={PURPLE} />
+            </View>
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={styles.statCard}
+            style={styles.quickCard}
+            activeOpacity={0.9}
             onPress={() =>
               router.push({
                 pathname: "/doctor/published-plans" as any,
@@ -195,12 +204,14 @@ export default function DoctorHomeScreen() {
               })
             }
           >
-            <View style={[styles.statIconBox, styles.orangeBox]}>
-              <Ionicons name="bulb" size={26} color="#F59E0B" />
+            <View style={styles.quickIcon}>
+              <Ionicons name="clipboard" size={25} color={PURPLE} />
             </View>
-
-            <Text style={styles.statTitle}>الخطط العلاجية</Text>
-            <Text style={styles.statSub}>خطط منشورة</Text>
+            <Text style={styles.quickTitle}>الخطط العلاجية</Text>
+            <Text style={styles.quickSub}>إنشاء ومتابعة الخطط</Text>
+            <View style={styles.smallArrow}>
+              <Ionicons name="chevron-back" size={15} color={PURPLE} />
+            </View>
           </TouchableOpacity>
         </View>
 
@@ -219,16 +230,18 @@ export default function DoctorHomeScreen() {
             })
           }
         >
-          <Ionicons name="chevron-back" size={24} color="#64748B" />
+          <View style={styles.listIcon}>
+            <Ionicons name="mail" size={25} color={PURPLE} />
+          </View>
 
           <View style={styles.listTextBox}>
             <Text style={styles.listTitle}>طلباتي</Text>
-            <Text style={styles.listSub}>عرض جميع طلباتي وحالتها</Text>
+            <Text style={styles.listSub}>
+              عرض وإدارة جميع الطلبات الخاصة بك
+            </Text>
           </View>
 
-          <View style={styles.listIconPurple}>
-            <Ionicons name="mail" size={28} color="#FFFFFF" />
-          </View>
+          <Ionicons name="chevron-back" size={22} color={PURPLE} />
         </TouchableOpacity>
 
         <TouchableOpacity
@@ -236,42 +249,16 @@ export default function DoctorHomeScreen() {
           activeOpacity={0.9}
           onPress={() => router.push("/doctor/pending-requests")}
         >
-          <Ionicons name="chevron-back" size={24} color="#64748B" />
+          <View style={styles.listIconSoft}>
+            <Ionicons name="time" size={25} color={PURPLE} />
+          </View>
 
           <View style={styles.listTextBox}>
             <Text style={styles.listTitle}>طلبات قيد المراجعة</Text>
-            <Text style={styles.listSub}>مراجعة الطلبات الجديدة</Text>
+            <Text style={styles.listSub}>متابعة الطلبات التي لم تعتمد بعد</Text>
           </View>
 
-          <View style={styles.listIconOrange}>
-            <Ionicons name="document-text" size={28} color="#FFFFFF" />
-          </View>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={styles.patientsWideCard}
-          activeOpacity={0.9}
-          onPress={() => router.push("/doctor/patients")}
-        >
-          <View style={styles.patientIllustration}>
-            <Ionicons name="people-circle" size={92} color="#10B981" />
-          </View>
-
-          <View style={styles.patientsInfo}>
-            <View style={styles.patientSmallIcon}>
-              <Ionicons name="people" size={24} color="#10B981" />
-            </View>
-
-            <Text style={styles.patientsTitle}>المرضى</Text>
-            <Text style={styles.patientsDesc}>
-              {patientsCount} مريضاً يتابعون معك حالياً
-            </Text>
-
-            <View style={styles.patientsButton}>
-              <Ionicons name="chevron-back" size={17} color="#059669" />
-              <Text style={styles.patientsButtonText}>عرض جميع المرضى</Text>
-            </View>
-          </View>
+          <Ionicons name="chevron-back" size={22} color={PURPLE} />
         </TouchableOpacity>
 
         <View style={{ height: 24 }} />
@@ -280,314 +267,472 @@ export default function DoctorHomeScreen() {
   );
 }
 
+const rtlText = {
+  textAlign: "right" as const,
+  writingDirection: "rtl" as const,
+};
+const PURPLE = "#6D5DF6";
+const SOFT_PURPLE = "#F4F2FF";
+const TEXT = "#111827";
+const MUTED = "#6B7280";
+
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F8FAFF",
-    paddingHorizontal: 18,
-    paddingTop: 34,
+    backgroundColor: "#FFFFFF",
+    paddingHorizontal: 16,
+    paddingTop: 24,
   },
+
   topActions: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: 28,
+    marginBottom: 12,
+    marginTop: 18,
   },
-  iconButton: {
-    width: 46,
-    height: 46,
-    borderRadius: 15,
+
+  circleButton: {
+    width: 43,
+    height: 43,
+    borderRadius: 22,
     backgroundColor: "#FFFFFF",
     alignItems: "center",
     justifyContent: "center",
+    shadowColor: PURPLE,
+    shadowOpacity: 0.11,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 6 },
+    elevation: 4,
     borderWidth: 1,
-    borderColor: "#E5E7EB",
-    shadowColor: "#64748B",
-    shadowOpacity: 0.08,
-    shadowRadius: 10,
-    elevation: 3,
+    borderColor: "#F0EEFF",
   },
+
   notificationDot: {
     position: "absolute",
     top: 9,
     right: 10,
-    width: 9,
-    height: 9,
-    borderRadius: 5,
-    backgroundColor: "#635BFF",
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: PURPLE,
   },
-  header: {
-    flexDirection: "row-reverse",
+
+  heroCard: {
+    minHeight: 140,
+    borderRadius: 28,
+    backgroundColor: "#FBFAFF",
     alignItems: "center",
-    justifyContent: "space-between",
-    marginBottom: 24,
+    justifyContent: "center",
+    paddingVertical: 18,
+    paddingHorizontal: 16,
+    marginBottom: 14,
+    overflow: "hidden",
+    borderWidth: 1,
+    borderColor: "#F0EEFF",
   },
-  headerText: {
-    flex: 1,
-    alignItems: "flex-end",
-    marginRight: 16,
+
+  heroCircleOne: {
+    position: "absolute",
+    width: 170,
+    height: 170,
+    borderRadius: 85,
+    backgroundColor: "#F1EEFF",
+    top: -65,
+    left: -55,
   },
-  welcomeText: {
-    fontSize: 28,
-    fontWeight: "900",
-    color: "#1E1B4B",
-    textAlign: "right",
+
+  heroCircleTwo: {
+    position: "absolute",
+    width: 135,
+    height: 135,
+    borderRadius: 68,
+    backgroundColor: "#F7F5FF",
+    bottom: -45,
+    right: -40,
   },
-  specialtyText: {
-    fontSize: 17,
-    color: "#64748B",
-    marginTop: 8,
-    textAlign: "right",
-  },
+
   avatarWrapper: {
-    width: 86,
-    height: 86,
-    borderRadius: 43,
+    width: 50,
+    height: 50,
+    borderRadius: 41,
     backgroundColor: "#FFFFFF",
     alignItems: "center",
     justifyContent: "center",
     borderWidth: 4,
-    borderColor: "#EEF2FF",
+    borderColor: "#FFFFFF",
+    shadowColor: PURPLE,
+    shadowOpacity: 0.16,
+    shadowRadius: 14,
+    shadowOffset: { width: 0, height: 7 },
+    elevation: 6,
   },
+
   avatar: {
-    width: 76,
-    height: 76,
-    borderRadius: 38,
+    width: 74,
+    height: 74,
+    borderRadius: 37,
   },
+
   onlineDot: {
     position: "absolute",
-    bottom: 8,
-    right: 5,
+    bottom: 6,
+    right: 3,
     width: 17,
     height: 17,
     borderRadius: 9,
-    backgroundColor: "#34D399",
+    backgroundColor: PURPLE,
     borderWidth: 3,
     borderColor: "#FFFFFF",
   },
+
+  heroText: {
+    alignItems: "center",
+    marginTop: 10,
+  },
+
+  helloText: {
+    fontSize: 15,
+    color: PURPLE,
+    fontWeight: "800",
+    marginBottom: 2,
+    ...rtlText,
+  },
+
+  doctorName: {
+    fontSize: 24,
+    fontWeight: "900",
+    color: TEXT,
+    ...rtlText,
+  },
+
+  specialtyText: {
+    fontSize: 14,
+    color: MUTED,
+    marginTop: 5,
+    ...rtlText,
+  },
+
+  heroInfoRow: {
+    marginTop: 10,
+    flexDirection: "row-reverse",
+    alignItems: "center",
+    backgroundColor: "#FFFFFF",
+    borderRadius: 20,
+    paddingVertical: 7,
+    paddingHorizontal: 13,
+    borderWidth: 1,
+    borderColor: "#F0EEFF",
+  },
+
+  heroInfoItem: {
+    flexDirection: "row-reverse",
+    alignItems: "center",
+    gap: 5,
+  },
+
+  heroInfoText: {
+    fontSize: 12,
+    color: "#374151",
+    fontWeight: "800",
+    ...rtlText,
+  },
+
+  heroDivider: {
+    width: 1,
+    height: 16,
+    backgroundColor: "#E5E7EB",
+    marginHorizontal: 10,
+  },
+
   safeSpaceCard: {
-    minHeight: 184,
-    backgroundColor: "#6D5DF6",
+    minHeight: 145,
     borderRadius: 26,
-    padding: 22,
+    padding: 18,
+    backgroundColor: PURPLE,
     flexDirection: "row-reverse",
     alignItems: "center",
     justifyContent: "space-between",
-    marginBottom: 22,
+    marginBottom: 14,
+    shadowColor: PURPLE,
+    shadowOpacity: 0.23,
+    shadowRadius: 14,
+    shadowOffset: { width: 0, height: 8 },
+    elevation: 7,
   },
-  safeTextBox: {
-    flex: 1,
-    alignItems: "flex-end",
-  },
-  safeTitle: {
-    color: "#FFFFFF",
-    fontSize: 28,
-    fontWeight: "900",
-    textAlign: "right",
-  },
-  safeDesc: {
-    color: "#F3F4FF",
-    fontSize: 15,
-    lineHeight: 26,
-    textAlign: "right",
-    marginTop: 10,
-  },
-  safeButton: {
-    marginTop: 16,
-    backgroundColor: "#FFFFFF",
-    borderRadius: 24,
-    paddingVertical: 10,
-    paddingHorizontal: 18,
-    flexDirection: "row-reverse",
-    alignItems: "center",
-    gap: 6,
-  },
-  safeButtonText: {
-    color: "#5B5CF0",
-    fontSize: 15,
-    fontWeight: "800",
-  },
-  shieldBox: {
-    width: 106,
-    height: 106,
-    borderRadius: 32,
+
+  safeIconBox: {
+    width: 82,
+    height: 82,
+    borderRadius: 28,
     backgroundColor: "rgba(255,255,255,0.18)",
     alignItems: "center",
     justifyContent: "center",
     marginRight: 12,
   },
-  statsRow: {
-    flexDirection: "row-reverse",
-    gap: 10,
-    marginBottom: 28,
-  },
-  statCard: {
+
+  safeContent: {
     flex: 1,
-    minHeight: 120,
+    alignItems: "flex-start",
+  },
+
+  safeTitle: {
+    color: "#FFFFFF",
+    fontSize: 22,
+    fontWeight: "900",
+    ...rtlText,
+  },
+
+  safeDesc: {
+    color: "#F7F5FF",
+    fontSize: 13,
+    lineHeight: 21,
+    marginTop: 7,
+  },
+
+  whiteButton: {
+    marginTop: 12,
     backgroundColor: "#FFFFFF",
     borderRadius: 22,
-    paddingVertical: 14,
-    paddingHorizontal: 8,
+    paddingVertical: 8,
+    paddingHorizontal: 15,
+    flexDirection: "row-reverse",
+    alignItems: "center",
+    gap: 5,
+  },
+
+  whiteButtonText: {
+    color: PURPLE,
+    fontSize: 13,
+    fontWeight: "900",
+    ...rtlText,
+  },
+
+  quickGrid: {
+    flexDirection: "row-reverse",
+    justifyContent: "space-between",
+    marginBottom: 18,
+  },
+
+  quickCard: {
+    width: "31.5%",
+    minHeight: 118,
+    backgroundColor: "#FFFFFF",
+    borderRadius: 22,
+    paddingVertical: 12,
+    paddingHorizontal: 6,
     alignItems: "center",
     justifyContent: "center",
     borderWidth: 1,
-    borderColor: "#EEF2F7",
-    shadowColor: "#64748B",
+    borderColor: "#F0EEFF",
+    shadowColor: PURPLE,
     shadowOpacity: 0.08,
     shadowRadius: 10,
+    shadowOffset: { width: 0, height: 6 },
     elevation: 3,
   },
-  statIconBox: {
-    width: 48,
-    height: 48,
-    borderRadius: 17,
+
+  quickIcon: {
+    width: 49,
+    height: 49,
+    borderRadius: 20,
+    backgroundColor: SOFT_PURPLE,
     alignItems: "center",
     justifyContent: "center",
-    marginBottom: 8,
+    marginBottom: 7,
   },
-  greenBox: {
-    backgroundColor: "#DFF7EF",
-  },
-  purpleBox: {
-    backgroundColor: "#EEF2FF",
-  },
-  orangeBox: {
-    backgroundColor: "#FEF3C7",
-  },
-  statTitle: {
+
+  quickTitle: {
     fontSize: 13,
     fontWeight: "900",
-    color: "#111827",
+    color: TEXT,
+    ...rtlText,
+  },
+
+  quickSub: {
+    fontSize: 10,
+    color: MUTED,
+    lineHeight: 15,
     marginTop: 4,
-    textAlign: "center",
+    ...rtlText,
   },
-  statSub: {
-    fontSize: 11,
-    color: "#94A3B8",
-    marginTop: 6,
-    textAlign: "center",
+
+  smallArrow: {
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+    backgroundColor: SOFT_PURPLE,
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 7,
   },
+
   sectionHeader: {
-    alignItems: "flex-end",
-    marginBottom: 14,
+    alignItems: "flex-start",
+    marginBottom: 10,
   },
+
   sectionTitle: {
-    fontSize: 21,
+    fontSize: 19,
     fontWeight: "900",
-    color: "#1E1B4B",
-    textAlign: "right",
+    color: TEXT,
+    ...rtlText,
   },
+
   sectionLine: {
-    width: 36,
+    width: 38,
     height: 3,
     borderRadius: 3,
-    backgroundColor: "#5B5CF0",
-    marginTop: 6,
+    backgroundColor: PURPLE,
+    marginTop: 5,
   },
+
   listCard: {
-    minHeight: 86,
+    minHeight: 78,
     backgroundColor: "#FFFFFF",
     borderRadius: 22,
-    paddingHorizontal: 18,
-    marginBottom: 12,
+    paddingHorizontal: 15,
+    marginBottom: 10,
     borderWidth: 1,
-    borderColor: "#EEF2F7",
+    borderColor: "#F0EEFF",
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    shadowColor: "#64748B",
-    shadowOpacity: 0.06,
-    shadowRadius: 8,
-    elevation: 2,
+    shadowColor: PURPLE,
+    shadowOpacity: 0.07,
+    shadowRadius: 11,
+    shadowOffset: { width: 0, height: 6 },
+    elevation: 3,
   },
+
   listTextBox: {
     flex: 1,
-    alignItems: "flex-end",
-    marginHorizontal: 14,
+    alignItems: "flex-start",
+    marginHorizontal: 12,
   },
+
   listTitle: {
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: "900",
-    color: "#111827",
-    textAlign: "right",
+    color: TEXT,
+    ...rtlText,
   },
+
   listSub: {
-    fontSize: 13,
-    color: "#94A3B8",
-    marginTop: 5,
-    textAlign: "right",
+    fontSize: 12,
+    color: MUTED,
+    marginTop: 4,
+    ...rtlText,
   },
-  listIconPurple: {
-    width: 56,
-    height: 56,
-    borderRadius: 20,
-    backgroundColor: "#6D5DF6",
+
+  listIcon: {
+    width: 50,
+    height: 50,
+    borderRadius: 19,
+    backgroundColor: SOFT_PURPLE,
     alignItems: "center",
     justifyContent: "center",
   },
-  listIconOrange: {
-    width: 56,
-    height: 56,
-    borderRadius: 20,
-    backgroundColor: "#F59E0B",
+
+  listIconSoft: {
+    width: 50,
+    height: 50,
+    borderRadius: 19,
+    backgroundColor: SOFT_PURPLE,
     alignItems: "center",
     justifyContent: "center",
   },
-  patientsWideCard: {
-    marginTop: 12,
-    minHeight: 170,
-    backgroundColor: "#ECFDF5",
-    borderRadius: 28,
-    padding: 18,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    borderWidth: 1,
-    borderColor: "#D1FAE5",
-  },
-  patientIllustration: {
-    width: 120,
+
+  patientsVisual: {
+    width: 112,
+    height: 112,
     alignItems: "center",
     justifyContent: "center",
+    marginRight: 10,
   },
+
+  bigPatientCircle: {
+    width: 70,
+    height: 70,
+    borderRadius: 35,
+    backgroundColor: PURPLE,
+    alignItems: "center",
+    justifyContent: "center",
+    shadowColor: PURPLE,
+    shadowOpacity: 0.22,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 7 },
+    elevation: 5,
+  },
+
+  miniAvatar: {
+    position: "absolute",
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    backgroundColor: SOFT_PURPLE,
+    borderWidth: 3,
+    borderColor: "#FFFFFF",
+  },
+
+  avatarOne: {
+    top: 4,
+    right: 22,
+  },
+
+  avatarTwo: {
+    left: 4,
+    top: 45,
+  },
+
+  avatarThree: {
+    bottom: 4,
+    right: 15,
+  },
+
   patientsInfo: {
     flex: 1,
     alignItems: "flex-end",
   },
-  patientSmallIcon: {
-    width: 52,
-    height: 52,
-    borderRadius: 18,
-    backgroundColor: "#DFF7EF",
-    alignItems: "center",
-    justifyContent: "center",
-    marginBottom: 8,
-  },
+
   patientsTitle: {
-    fontSize: 24,
+    fontSize: 19,
     fontWeight: "900",
-    color: "#111827",
-    textAlign: "right",
+    color: TEXT,
+    ...rtlText,
   },
+
+  patientsNumber: {
+    fontSize: 34,
+    fontWeight: "900",
+    color: PURPLE,
+    marginTop: 5,
+    ...rtlText,
+  },
+
   patientsDesc: {
-    fontSize: 14,
-    color: "#64748B",
-    marginTop: 8,
-    textAlign: "right",
+    fontSize: 12.5,
+    color: MUTED,
+    lineHeight: 20,
+    marginTop: 2,
+    ...rtlText,
   },
+
   patientsButton: {
-    marginTop: 14,
-    backgroundColor: "#FFFFFF",
-    borderRadius: 24,
-    paddingVertical: 10,
-    paddingHorizontal: 18,
+    marginTop: 11,
+    backgroundColor: PURPLE,
+    borderRadius: 22,
+    paddingVertical: 9,
+    paddingHorizontal: 16,
     flexDirection: "row-reverse",
     alignItems: "center",
-    gap: 6,
+    gap: 5,
   },
+
   patientsButtonText: {
-    color: "#059669",
-    fontSize: 14,
+    color: "#FFFFFF",
+    fontSize: 13,
     fontWeight: "900",
+    ...rtlText,
   },
 });

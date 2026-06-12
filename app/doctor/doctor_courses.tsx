@@ -1,15 +1,8 @@
 import { getDoctorCourseRequests } from "@/services/doctor";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { router } from "expo-router";
+
 import { useEffect, useState } from "react";
-import {
-  SafeAreaView,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import { SafeAreaView, ScrollView, StyleSheet, Text, View } from "react-native";
 import BackButton from "../../components/BackButton";
 
 export default function DoctorCoursesScreen() {
@@ -41,15 +34,6 @@ export default function DoctorCoursesScreen() {
     }
   };
 
-  const goToManage = (courseRequestId: number) => {
-    router.push({
-      pathname: "/doctor/doctor-course-manage/[id]" as any,
-      params: {
-        id: String(courseRequestId),
-      },
-    });
-  };
-
   return (
     <SafeAreaView style={styles.container}>
       <BackButton />
@@ -71,7 +55,7 @@ export default function DoctorCoursesScreen() {
       >
         {courses.length === 0 ? (
           <View style={styles.emptyBox}>
-            <Text style={styles.emptyText}>لا توجد دورات منشورة حاليًا</Text>
+            <Text style={styles.emptyText}>لا توجد دورات منشورة حالياً</Text>
           </View>
         ) : (
           courses.map((course, index) => {
@@ -129,14 +113,6 @@ export default function DoctorCoursesScreen() {
                       "-"}
                   </Text>
                 </View>
-
-                <TouchableOpacity
-                  style={styles.detailsButton}
-                  activeOpacity={0.9}
-                  onPress={() => goToManage(Number(courseRequestId))}
-                >
-                  <Text style={styles.detailsButtonText}>إدارة الدورة</Text>
-                </TouchableOpacity>
               </View>
             );
           })
@@ -146,28 +122,33 @@ export default function DoctorCoursesScreen() {
   );
 }
 
+const rtlText = {
+  textAlign: "left" as const,
+  writingDirection: "rtl" as const,
+};
+
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#F8FAFC",
+
     padding: 24,
   },
 
   title: {
-    marginTop: 20,
+    marginTop: 25,
     fontSize: 28,
     fontWeight: "800",
     color: "#0F172A",
-    textAlign: "right",
     marginBottom: 8,
+    ...rtlText,
   },
 
   subtitle: {
-    fontSize: 14,
+    fontSize: 16,
     color: "#64748B",
-    textAlign: "right",
     lineHeight: 22,
-    marginBottom: 16,
+    marginBottom: 24,
   },
 
   countCard: {
@@ -192,6 +173,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: "#475569",
     fontWeight: "600",
+    writingDirection: "rtl",
   },
 
   scrollContent: {
@@ -211,8 +193,9 @@ const styles = StyleSheet.create({
     color: "#64748B",
     fontWeight: "700",
     textAlign: "center",
+    writingDirection: "rtl",
+    marginBottom: 10,
   },
-
   card: {
     backgroundColor: "#FFFFFF",
     borderRadius: 20,
@@ -235,7 +218,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: "800",
     color: "#0F172A",
-    textAlign: "right",
+    ...rtlText,
   },
 
   statusBadge: {
@@ -270,15 +253,15 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: "700",
     color: "#334155",
-    textAlign: "right",
     marginBottom: 6,
+    ...rtlText,
   },
 
   descriptionText: {
     fontSize: 14,
     color: "#64748B",
-    textAlign: "right",
     lineHeight: 22,
+    ...rtlText,
   },
 
   infoRow: {
@@ -291,19 +274,13 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     color: "#334155",
     marginLeft: 6,
+    ...rtlText,
   },
 
   infoValue: {
     fontSize: 14,
     color: "#64748B",
-  },
-
-  detailsButton: {
-    backgroundColor: "#4F46E5",
-    paddingVertical: 12,
-    borderRadius: 12,
-    alignItems: "center",
-    marginTop: 12,
+    writingDirection: "rtl",
   },
 
   detailsButtonText: {

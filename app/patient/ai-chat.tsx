@@ -13,7 +13,6 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import BackButton from "../../components/BackButton";
 
 type Message = {
   id: string;
@@ -156,7 +155,6 @@ export default function AiChatScreen() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <BackButton />
       <KeyboardAvoidingView
         style={styles.keyboard}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -168,12 +166,10 @@ export default function AiChatScreen() {
           >
             <View style={styles.topLine}>
               <TouchableOpacity style={styles.iconButton}>
-                <Text style={styles.iconText}>‹</Text>
+                <Text style={styles.iconText}>›</Text>
               </TouchableOpacity>
 
-              <TouchableOpacity style={styles.iconButton}>
-                <Text style={styles.iconText}>⋯</Text>
-              </TouchableOpacity>
+              <TouchableOpacity style={styles.iconButton}></TouchableOpacity>
             </View>
 
             <View style={styles.headerContent}>
@@ -185,7 +181,7 @@ export default function AiChatScreen() {
               </View>
 
               <View style={styles.headerTextContainer}>
-                <Text style={styles.headerTitle}>أنيس 💜</Text>
+                <Text style={styles.headerTitle}>أنيس </Text>
                 <Text style={styles.headerSubtitle}>
                   مساعدك الذكي في رحلتك لفهم نفسك
                 </Text>
@@ -295,6 +291,10 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(255,255,255,0.08)",
     alignItems: "center",
     justifyContent: "center",
+
+    position: "absolute",
+    right: 300,
+    top: 12,
   },
   iconText: {
     color: "#FFFFFF",

@@ -4,243 +4,259 @@ import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 export default function StartOptionScreen() {
   return (
-    <View style={styles.container}>
-      <View style={styles.bgShapeOne} />
-      <View style={styles.bgShapeTwo} />
-      <View style={styles.bgShapeThree} />
+    <LinearGradient
+      colors={["#FFFFFF", "#F8F3FF", "#F1E8FF"]}
+      style={styles.container}
+    >
+      <View style={styles.topCircle} />
+      <View style={styles.sideCircle} />
 
-      <View style={styles.card}>
-        <View style={styles.topAccent} />
+      <View style={styles.dotsTop}>
+        {Array.from({ length: 12 }).map((_, index) => (
+          <View key={index} style={styles.dot} />
+        ))}
+      </View>
 
-        <View style={styles.logoArea}>
-          <View style={styles.logoGlow} />
-          <View style={styles.logoWrapper}>
-            <Image
-              source={require("../assets/images/logo.png")}
-              style={styles.logo}
-            />
-          </View>
-        </View>
+      <Image
+        source={require("../assets/images/ahki-logo.png")}
+        style={styles.logo}
+        resizeMode="contain"
+      />
 
-        <Text style={styles.badge}>بداية رحلتك</Text>
+      <Text style={styles.title}>كيف ترغب بالمتابعة؟</Text>
 
-        <Text style={styles.title}>اختر طريقة البدء</Text>
+      <View style={styles.dividerContainer}>
+        <View style={styles.line} />
+        <Text style={styles.heart}>♥</Text>
+        <View style={styles.line} />
+      </View>
 
-        <Text style={styles.subtitle}>
-          يمكنك المتابعة كمعالج نفسي أو كمستخدم داخل التطبيق
-        </Text>
+      <Text style={styles.subtitle}>اختر المسار المناسب لك داخل منصة احكِ</Text>
 
+      <View style={styles.optionsWrapper}>
         <TouchableOpacity
-          style={[styles.optionCard, styles.primaryCard]}
+          style={styles.optionCard}
           onPress={() => router.push("/doctor/login" as any)}
           activeOpacity={0.9}
         >
-          <LinearGradient
-            colors={["#8B5CF6", "#7C3AED", "#6D28D9"]}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 0, y: 1 }}
-            style={styles.primaryCardGradient}
-          >
-            <View style={styles.optionHeader}>
-              <View style={styles.iconCirclePrimary}>
-                <Text style={styles.optionIcon}>🩺</Text>
-              </View>
+          <View style={styles.cardDecor} />
 
-              <View style={styles.optionTextBox}>
-                <Text style={styles.primaryTitle}>ابدأ كمعالج نفسي</Text>
-                <Text style={styles.primaryText}>
-                  الانتقال إلى صفحة تسجيل الدخول الخاصة بالمعالج
-                </Text>
-              </View>
-            </View>
-          </LinearGradient>
+          <View style={styles.iconBoxPrimary}>
+            <Text style={styles.icon}>🩺</Text>
+          </View>
+
+          <View style={styles.optionTextBox}>
+            <Text style={styles.optionTitle}>أنا معالج نفسي</Text>
+            <View style={styles.smallLine} />
+            <Text style={styles.optionText}>
+              إدارة الجلسات، المرضى، والخطط العلاجية
+            </Text>
+          </View>
+
+          <View style={styles.arrowCircle}>
+            <Text style={styles.arrow}>›</Text>
+          </View>
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={[styles.optionCard, styles.secondaryCard]}
+          style={styles.optionCard}
           onPress={() => router.push("/patient/login-check" as any)}
           activeOpacity={0.9}
         >
-          <View style={styles.optionHeader}>
-            <View style={styles.iconCircleSecondary}>
-              <Text style={styles.optionIcon}>👤</Text>
-            </View>
+          <View style={styles.cardDecor} />
 
-            <View style={styles.optionTextBox}>
-              <Text style={styles.cardTitle}>أبحث عن دعم نفسي</Text>
-              <Text style={styles.cardText}>
-                تواصل مع المختصين واستفد من الخدمات العلاجية
-              </Text>
-            </View>
+          <View style={styles.iconBoxSecondary}>
+            <Text style={styles.icon}>👤</Text>
+          </View>
+
+          <View style={styles.optionTextBox}>
+            <Text style={styles.optionTitle}>أبحث عن دعم نفسي</Text>
+            <View style={styles.smallLine} />
+            <Text style={styles.optionText}>
+              الوصول للمختصين والمحتوى العلاجي الآمن
+            </Text>
+          </View>
+
+          <View style={styles.arrowCircle}>
+            <Text style={styles.arrow}>›</Text>
           </View>
         </TouchableOpacity>
       </View>
-    </View>
+
+      <View style={styles.dotsBottom}>
+        {Array.from({ length: 12 }).map((_, index) => (
+          <View key={index} style={styles.dot} />
+        ))}
+      </View>
+
+      <View style={styles.waveOne} />
+      <View style={styles.waveTwo} />
+      <View style={styles.waveThree} />
+    </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#FFFFFF",
+    paddingHorizontal: 24,
+    alignItems: "center",
     justifyContent: "center",
-    paddingHorizontal: 22,
+    overflow: "hidden",
   },
 
-  bgShapeOne: {
+  topCircle: {
     position: "absolute",
-    top: 70,
-    right: -40,
-    width: 180,
-    height: 180,
-    borderRadius: 90,
-    backgroundColor: "#EBDDFE",
+    top: -85,
+    right: -75,
+    width: 230,
+    height: 230,
+    borderRadius: 115,
+    backgroundColor: "#E6D8FF",
+    opacity: 0.75,
+  },
+
+  sideCircle: {
+    position: "absolute",
+    top: 250,
+    left: -65,
+    width: 130,
+    height: 130,
+    borderRadius: 65,
+    backgroundColor: "#F0E6FF",
     opacity: 0.9,
   },
 
-  bgShapeTwo: {
+  dotsTop: {
     position: "absolute",
-    bottom: 100,
-    left: -50,
-    width: 220,
-    height: 220,
-    borderRadius: 110,
-    backgroundColor: "#F4EAFF",
-    opacity: 1,
+    top: 64,
+    left: 34,
+    width: 80,
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 10,
   },
 
-  bgShapeThree: {
+  dotsBottom: {
     position: "absolute",
-    top: 250,
-    left: 40,
-    width: 90,
-    height: 90,
-    borderRadius: 45,
-    backgroundColor: "#F3E8FF",
-    opacity: 0.8,
+    bottom: 130,
+    right: 36,
+    width: 80,
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 10,
+    zIndex: 2,
   },
 
-  card: {
-    backgroundColor: "rgba(255,255,255,0.94)",
-    borderRadius: 34,
-    paddingHorizontal: 22,
-    paddingTop: 28,
-    paddingBottom: 24,
-    borderWidth: 1.2,
-    borderColor: "rgba(168, 85, 247, 0.14)",
-    shadowColor: "#7C3AED",
-    shadowOpacity: 0.12,
-    shadowRadius: 24,
-    shadowOffset: { width: 0, height: 12 },
-    elevation: 10,
-    overflow: "hidden",
-  },
-
-  topAccent: {
-    position: "absolute",
-    top: 0,
-    right: 0,
-    left: 0,
-    height: 7,
-    backgroundColor: "#7C3AED",
-  },
-
-  logoArea: {
-    alignItems: "center",
-    justifyContent: "center",
-    marginBottom: 16,
-  },
-
-  logoGlow: {
-    position: "absolute",
-    width: 118,
-    height: 118,
-    borderRadius: 59,
-    backgroundColor: "#EFDFFF",
-    opacity: 0.8,
-  },
-
-  logoWrapper: {
-    width: 92,
-    height: 92,
-    borderRadius: 28,
-    backgroundColor: "#FFFFFF",
-    alignItems: "center",
-    justifyContent: "center",
-    borderWidth: 1,
-    borderColor: "#EADCFB",
-    shadowColor: "#A855F7",
-    shadowOpacity: 0.12,
-    shadowRadius: 18,
-    shadowOffset: { width: 0, height: 8 },
-    elevation: 8,
+  dot: {
+    width: 5,
+    height: 5,
+    borderRadius: 3,
+    backgroundColor: "#B99AED",
   },
 
   logo: {
-    width: 58,
-    height: 58,
-    resizeMode: "contain",
-  },
-
-  badge: {
-    alignSelf: "center",
-    backgroundColor: "#F4EAFF",
-    color: "#7C3AED",
-    fontSize: 13,
-    fontWeight: "700",
-    paddingHorizontal: 14,
-    paddingVertical: 7,
-    borderRadius: 999,
-    marginBottom: 14,
-    overflow: "hidden",
+    width: 300,
+    height: 220,
+    marginTop: 85,
+    marginBottom: 8,
+    zIndex: 5,
   },
 
   title: {
-    fontSize: 28,
+    fontSize: 32,
     fontWeight: "900",
-    color: "#2E1065",
+    color: "#2D0B64",
     textAlign: "center",
-    marginBottom: 10,
+    marginBottom: 12,
+    zIndex: 5,
+  },
+
+  dividerContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    marginBottom: 18,
+    zIndex: 5,
+  },
+
+  line: {
+    width: 58,
+    height: 1.5,
+    backgroundColor: "#CDBCF5",
+  },
+
+  heart: {
+    color: "#9B7AE5",
+    fontSize: 18,
   },
 
   subtitle: {
-    fontSize: 16,
-    color: "#6B5A8E",
+    fontSize: 17,
+    color: "#1A1A1A",
     textAlign: "center",
-    marginBottom: 28,
-    lineHeight: 25,
-    paddingHorizontal: 6,
+    lineHeight: 27,
+    marginBottom: 30,
+    zIndex: 5,
+  },
+
+  optionsWrapper: {
+    width: "100%",
+    gap: 18,
+    zIndex: 5,
   },
 
   optionCard: {
-    borderRadius: 24,
-    marginBottom: 14,
+    width: "100%",
+    minHeight: 100,
+    backgroundColor: "rgba(255,255,255,0.94)",
+    borderRadius: 28,
+    padding: 8,
+    flexDirection: "row-reverse",
+    alignItems: "center",
+    borderWidth: 1,
+    borderColor: "#EFE3FF",
+    shadowColor: "#7C3AED",
+    shadowOpacity: 0.12,
+    shadowRadius: 18,
+    shadowOffset: { width: 0, height: 10 },
+    elevation: 8,
     overflow: "hidden",
   },
 
-  primaryCard: {
-    shadowColor: "#7C3AED",
-    shadowOpacity: 0.18,
-    shadowRadius: 14,
-    shadowOffset: { width: 0, height: 8 },
-    elevation: 6,
+  cardDecor: {
+    position: "absolute",
+    top: -30,
+    right: -30,
+    width: 120,
+    height: 120,
+    borderRadius: 60,
+    backgroundColor: "#EAD8FF",
+    opacity: 0.75,
   },
 
-  primaryCardGradient: {
+  iconBoxPrimary: {
+    width: 68,
+    height: 68,
     borderRadius: 24,
-    padding: 18,
-  },
-
-  secondaryCard: {
-    backgroundColor: "#FFFFFF",
-    borderColor: "#E9DDFC",
-    borderWidth: 1,
-    padding: 18,
-  },
-
-  optionHeader: {
-    flexDirection: "row-reverse",
+    backgroundColor: "#9B7AE5",
     alignItems: "center",
+    justifyContent: "center",
+    marginLeft: 16,
+  },
+
+  iconBoxSecondary: {
+    width: 68,
+    height: 68,
+    borderRadius: 24,
+    backgroundColor: "#F0E6FF",
+    alignItems: "center",
+    justifyContent: "center",
+    marginLeft: 16,
+  },
+
+  icon: {
+    fontSize: 36,
   },
 
   optionTextBox: {
@@ -248,57 +264,80 @@ const styles = StyleSheet.create({
     alignItems: "flex-end",
   },
 
-  iconCirclePrimary: {
-    width: 52,
-    height: 52,
-    borderRadius: 18,
-    backgroundColor: "rgba(255,255,255,0.18)",
+  optionTitle: {
+    fontSize: 23,
+    fontWeight: "900",
+    color: "#2D0B64",
+    textAlign: "right",
+    marginBottom: 10,
+  },
+
+  smallLine: {
+    width: 38,
+    height: 2,
+    backgroundColor: "#CDBCF5",
+    marginBottom: 10,
+  },
+
+  optionText: {
+    fontSize: 16,
+    lineHeight: 27,
+    color: "#1A1A1A",
+    textAlign: "right",
+  },
+
+  arrowCircle: {
+    width: 42,
+    height: 42,
+    borderRadius: 21,
+    backgroundColor: "#9B7AE5",
     alignItems: "center",
     justifyContent: "center",
-    marginLeft: 14,
+    marginRight: 12,
   },
 
-  iconCircleSecondary: {
-    width: 52,
-    height: 52,
-    borderRadius: 18,
-    backgroundColor: "#F6EEFF",
-    alignItems: "center",
-    justifyContent: "center",
-    marginLeft: 14,
-  },
-
-  optionIcon: {
-    fontSize: 22,
-  },
-
-  primaryTitle: {
+  arrow: {
     color: "#FFFFFF",
-    fontSize: 20,
-    fontWeight: "800",
-    marginBottom: 6,
-    textAlign: "right",
+    fontSize: 34,
+    lineHeight: 36,
+    fontWeight: "300",
   },
 
-  primaryText: {
-    color: "#F5EEFF",
-    fontSize: 14,
-    lineHeight: 23,
-    textAlign: "right",
+  waveOne: {
+    position: "absolute",
+    bottom: -95,
+    left: -90,
+    width: 520,
+    height: 220,
+    borderTopLeftRadius: 260,
+    borderTopRightRadius: 260,
+    backgroundColor: "#EADFFF",
+    transform: [{ rotate: "8deg" }],
   },
 
-  cardTitle: {
-    color: "#1F1147",
-    fontSize: 20,
-    fontWeight: "800",
-    marginBottom: 6,
-    textAlign: "right",
+  waveTwo: {
+    position: "absolute",
+    bottom: -135,
+    right: -120,
+    width: 560,
+    height: 250,
+    borderTopLeftRadius: 280,
+    borderTopRightRadius: 280,
+    backgroundColor: "#D8C2FF",
+    opacity: 0.75,
+    transform: [{ rotate: "-10deg" }],
   },
 
-  cardText: {
-    color: "#6B7280",
-    fontSize: 14,
-    lineHeight: 23,
-    textAlign: "right",
+  waveThree: {
+    position: "absolute",
+    bottom: -155,
+    left: -40,
+    width: 500,
+    height: 220,
+    borderTopLeftRadius: 250,
+    borderTopRightRadius: 250,
+    backgroundColor: "#F3EAFE",
+    opacity: 0.65,
+    transform: [{ rotate: "-4deg" }],
   },
 });

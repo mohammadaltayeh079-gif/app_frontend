@@ -37,29 +37,14 @@ export default function CreateSessionScreen() {
             </Text>
           </View>
         </TouchableOpacity>
-
-        <TouchableOpacity
-          style={styles.card}
-          activeOpacity={0.9}
-          onPress={() => router.push("/doctor/group-session" as any)}
-        >
-          <View style={styles.iconBox}>
-            <Text style={styles.icon}>👥</Text>
-          </View>
-
-          <View style={styles.textBox}>
-            <Text style={styles.cardTitle}>جلسة جماعية</Text>
-            <Text style={styles.cardDesc}>
-              إنشاء جلسة صوتية جماعية يستطيع أكثر من مريض الانضمام إليها
-              باستخدام كود الجلسة.
-            </Text>
-          </View>
-        </TouchableOpacity>
       </ScrollView>
     </SafeAreaView>
   );
 }
-
+const rtlText = {
+  textAlign: "left" as const,
+  writingDirection: "rtl" as const,
+};
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -78,15 +63,15 @@ const styles = StyleSheet.create({
     fontSize: 28,
     fontWeight: "900",
     color: "#FFFFFF",
-    textAlign: "right",
     marginBottom: 10,
+    ...rtlText,
   },
 
   subtitle: {
     fontSize: 14,
     color: "#EEE7F8",
-    textAlign: "right",
     lineHeight: 24,
+    ...rtlText,
   },
 
   card: {
@@ -117,20 +102,22 @@ const styles = StyleSheet.create({
   textBox: {
     flex: 1,
     alignItems: "flex-end",
+    ...rtlText,
   },
 
   cardTitle: {
     fontSize: 19,
     fontWeight: "900",
     color: "#33164F",
-    textAlign: "right",
     marginBottom: 6,
+    ...rtlText,
   },
 
   cardDesc: {
     fontSize: 14,
     color: "#7A6B8E",
-    textAlign: "right",
+
     lineHeight: 23,
+    ...rtlText,
   },
 });

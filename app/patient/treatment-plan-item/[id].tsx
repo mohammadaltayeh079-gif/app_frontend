@@ -143,13 +143,24 @@ export default function TreatmentPlanItemScreen() {
         ) : null}
 
         {itemType === "individual_session" ? (
-          <View style={styles.card}>
-            <Text style={styles.sectionTitle}>تعليمات الجلسة</Text>
-            <Text style={styles.paragraph}>
-              هذه جلسة فردية ضمن الخطة العلاجية. اقرأ تفاصيل الجلسة، ثم تابع مع
-              الطبيب حسب الموعد أو التعليمات المحددة.
-            </Text>
-          </View>
+          <>
+            <View style={styles.card}>
+              <Text style={styles.sectionTitle}>تعليمات الجلسة</Text>
+              <Text style={styles.paragraph}>
+                هذه جلسة فردية ضمن الخطة العلاجية. اقرأ تفاصيل الجلسة، ثم تابع
+                مع الطبيب حسب الموعد أو التعليمات المحددة.
+              </Text>
+            </View>
+
+            <View style={styles.noteBox}>
+              <Text style={styles.noteTitle}>ملاحظة مهمة</Text>
+
+              <Text style={styles.noteText}>
+                الرجاء عدم الضغط على تم الإنجاز أو الانتقال إلى المرحلة التالية
+                إلا بعد مراسلة الطبيب وحجز الجلسة الفردية وإتمامها.
+              </Text>
+            </View>
+          </>
         ) : null}
 
         {itemType === "activity" ? (
@@ -262,5 +273,28 @@ const styles = StyleSheet.create({
     color: "#4F46E5",
     fontSize: 15,
     fontWeight: "800",
+  },
+  noteBox: {
+    backgroundColor: "#FEF3C7",
+    borderWidth: 1,
+    borderColor: "#FCD34D",
+    borderRadius: 16,
+    padding: 16,
+    marginBottom: 16,
+  },
+
+  noteTitle: {
+    fontSize: 16,
+    fontWeight: "900",
+    color: "#92400E",
+    textAlign: "right",
+    marginBottom: 8,
+  },
+
+  noteText: {
+    fontSize: 14,
+    lineHeight: 24,
+    color: "#78350F",
+    textAlign: "right",
   },
 });

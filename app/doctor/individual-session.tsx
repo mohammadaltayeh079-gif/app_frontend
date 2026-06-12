@@ -363,6 +363,11 @@ export default function DoctorIndividualSessionScreen() {
   );
 }
 
+const rtlText = {
+  textAlign: "left" as const,
+  writingDirection: "rtl" as const,
+};
+
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -381,15 +386,15 @@ const styles = StyleSheet.create({
     fontSize: 25,
     fontWeight: "800",
     color: "#FFFFFF",
-    textAlign: "right",
+    ...rtlText,
     marginBottom: 10,
   },
 
   subtitle: {
     fontSize: 14,
     color: "#EEE7F8",
-    textAlign: "right",
     lineHeight: 24,
+    ...rtlText,
   },
 
   startButton: {
@@ -410,8 +415,9 @@ const styles = StyleSheet.create({
     color: "#33164F",
     fontSize: 19,
     fontWeight: "800",
-    textAlign: "right",
+
     marginBottom: 12,
+    ...rtlText,
   },
 
   patientCard: {

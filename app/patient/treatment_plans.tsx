@@ -11,8 +11,8 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import BackButton from "../../components/BackButton";
 import API_BASE_URL from "../../services/apiService";
-
 export default function TreatmentPlansScreen() {
   const [treatmentPlans, setTreatmentPlans] = useState<any[]>([]);
   const [myPlans, setMyPlans] = useState<any[]>([]);
@@ -57,7 +57,7 @@ export default function TreatmentPlansScreen() {
       if (!patientId) return;
 
       const response = await fetch(
-       `${API_BASE_URL}/TreatmentPlan/patient/${patientId}/subscriptions`,
+        `${API_BASE_URL}/TreatmentPlan/patient/${patientId}/subscriptions`,
         {
           headers: {
             "ngrok-skip-browser-warning": "true",
@@ -71,8 +71,7 @@ export default function TreatmentPlansScreen() {
 
       const plansWithDetails = await Promise.all(
         (data || []).map(async (plan: any) => {
-         const planId =
-  plan.planId || plan.PlanId || plan.plan_id;
+          const planId = plan.planId || plan.PlanId || plan.plan_id;
 
           try {
             const detailsResponse = await fetch(
@@ -97,13 +96,12 @@ export default function TreatmentPlansScreen() {
       );
 
       const uniquePlans = plansWithDetails.filter(
-  (plan: any, index: number, self: any[]) =>
-    index === self.findIndex((p: any) => getPlanId(p) === getPlanId(plan))
-);
+        (plan: any, index: number, self: any[]) =>
+          index ===
+          self.findIndex((p: any) => getPlanId(p) === getPlanId(plan)),
+      );
 
-
-setMyPlans(uniquePlans);
-     
+      setMyPlans(uniquePlans);
     } catch (error) {
       console.log("LOAD MY PLANS ERROR:", error);
     }
@@ -204,44 +202,44 @@ setMyPlans(uniquePlans);
     }, 0);
   };
 
-const getImageUrl = (item: any) => {
-  const plan = getRealPlan(item);
+  const getImageUrl = (item: any) => {
+    const plan = getRealPlan(item);
 
-  const imagePath =
-    plan.imagePath ||
-    plan.ImagePath ||
-    plan.image_path ||
-    plan.coverImage ||
-    plan.CoverImage ||
-    plan.cover_image ||
-    plan.planImage ||
-    plan.PlanImage ||
-    plan.requestImage ||
-    plan.RequestImage ||
-    plan.mainImage ||
-    plan.MainImage ||
-    "";
+    const imagePath =
+      plan.imagePath ||
+      plan.ImagePath ||
+      plan.image_path ||
+      plan.coverImage ||
+      plan.CoverImage ||
+      plan.cover_image ||
+      plan.planImage ||
+      plan.PlanImage ||
+      plan.requestImage ||
+      plan.RequestImage ||
+      plan.mainImage ||
+      plan.MainImage ||
+      "";
 
-  console.log("PLAN CARD IMAGE PATH:", imagePath);
+    console.log("PLAN CARD IMAGE PATH:", imagePath);
 
-  if (!imagePath) {
-    return "https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=1200&auto=format&fit=crop";
-  }
+    if (!imagePath) {
+      return "https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=1200&auto=format&fit=crop";
+    }
 
-  if (String(imagePath).startsWith("http")) {
-    return String(imagePath);
-  }
+    if (String(imagePath).startsWith("http")) {
+      return String(imagePath);
+    }
 
-  const cleanPath = String(imagePath).startsWith("/")
-    ? String(imagePath)
-    : `/${imagePath}`;
+    const cleanPath = String(imagePath).startsWith("/")
+      ? String(imagePath)
+      : `/${imagePath}`;
 
-  const finalUrl = `${API_BASE_URL.replace("/api", "")}${cleanPath}`;
+    const finalUrl = `${API_BASE_URL.replace("/api", "")}${cleanPath}`;
 
-  console.log("PLAN CARD IMAGE URL:", finalUrl);
+    console.log("PLAN CARD IMAGE URL:", finalUrl);
 
-  return finalUrl;
-};
+    return finalUrl;
+  };
 
   const getTitle = (item: any) => {
     const plan = getRealPlan(item);
@@ -268,6 +266,7 @@ const getImageUrl = (item: any) => {
 
   return (
     <SafeAreaView style={styles.safeArea}>
+      <BackButton />
       <View style={styles.container}>
         <Text style={styles.headerTitle}>الخطط العلاجية</Text>
 
@@ -423,27 +422,29 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#F8FAFC",
-    paddingHorizontal: 16,
-    paddingTop: 16,
+    paddingHorizontal: 30,
+    paddingTop: 30,
   },
   headerTitle: {
     fontSize: 28,
     fontWeight: "800",
     color: "#0F172A",
-    textAlign: "right",
-    marginBottom: 8,
+    textAlign: "left",
+    marginTop: 30,
+    marginBottom: 6,
   },
+
   headerSubtitle: {
     fontSize: 14,
     color: "#64748B",
     textAlign: "right",
     lineHeight: 22,
-    marginBottom: 20,
+    marginBottom: 24,
   },
   tabsRow: {
     flexDirection: "row-reverse",
     gap: 12,
-    marginBottom: 22,
+    marginBottom: 30,
   },
   tabCard: {
     flex: 1,
@@ -556,16 +557,5 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: "#475569",
     fontWeight: "600",
-  },
-  detailsButton: {
-    backgroundColor: "#4F46E5",
-    paddingVertical: 14,
-    borderRadius: 16,
-    alignItems: "center",
-  },
-  detailsButtonText: {
-    color: "#FFFFFF",
-    fontSize: 15,
-    fontWeight: "800",
   },
 });

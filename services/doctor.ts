@@ -1,6 +1,5 @@
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import API_BASE_URL from "./apiService";
-
+import { getAuthHeaders } from "./authHeaders";
 export const doctorLogin = async (email: string, password: string) => {
   try {
     const url = `${API_BASE_URL}/Doctor/login`;
@@ -109,15 +108,9 @@ export const getDoctorById = async (doctorId: number) => {
 
 export const createTreatmentPlanRequest = async (payload: any) => {
   try {
-    const token = await AsyncStorage.getItem("doctorToken");
-
     const response = await fetch(`${API_BASE_URL}/DoctorTreatmentPlanRequest`, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-        "ngrok-skip-browser-warning": "true",
-      },
+      headers: await getAuthHeaders(),
       body: JSON.stringify(payload),
     });
 
@@ -137,17 +130,11 @@ export const createTreatmentPlanRequest = async (payload: any) => {
 
 export const getDoctorTreatmentPlanRequests = async (doctorId: number) => {
   try {
-    const token = await AsyncStorage.getItem("doctorToken");
-
     const response = await fetch(
       `${API_BASE_URL}/DoctorTreatmentPlanRequest/doctor/${doctorId}`,
       {
         method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-          "ngrok-skip-browser-warning": "true",
-        },
+        headers: await getAuthHeaders(),
       },
     );
 
@@ -173,15 +160,9 @@ export const getDoctorTreatmentPlanRequests = async (doctorId: number) => {
 };
 
 export const createCourseRequest = async (payload: any) => {
-  const token = await AsyncStorage.getItem("doctorToken");
-
   const response = await fetch(`${API_BASE_URL}/DoctorCourseRequest`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-      "ngrok-skip-browser-warning": "true",
-    },
+    headers: await getAuthHeaders(),
     body: JSON.stringify(payload),
   });
 
@@ -199,17 +180,11 @@ export const createCourseRequest = async (payload: any) => {
 
 export const getDoctorCourseRequests = async (doctorId: number) => {
   try {
-    const token = await AsyncStorage.getItem("doctorToken");
-
     const response = await fetch(
       `${API_BASE_URL}/DoctorCourseRequest/doctor/${doctorId}`,
       {
         method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-          "ngrok-skip-browser-warning": "true",
-        },
+        headers: await getAuthHeaders(),
       },
     );
 
@@ -231,8 +206,6 @@ export const uploadCourseVideo = async (payload: {
   videoUri: string;
 }) => {
   try {
-    const token = await AsyncStorage.getItem("doctorToken");
-
     const formData = new FormData();
 
     formData.append("courseRequestId", String(payload.courseRequestId));
@@ -249,10 +222,7 @@ export const uploadCourseVideo = async (payload: {
 
     const response = await fetch(`${API_BASE_URL}/CourseVideo/upload`, {
       method: "POST",
-      headers: {
-        Authorization: `Bearer ${token}`,
-        "ngrok-skip-browser-warning": "true",
-      },
+      headers: await getAuthHeaders(false),
       body: formData,
     });
 
@@ -290,16 +260,11 @@ export const getCourseVideos = async (courseRequestId: number) => {
 
 export const publishCourse = async (courseRequestId: number) => {
   try {
-    const token = await AsyncStorage.getItem("doctorToken");
-
     const response = await fetch(
       `${API_BASE_URL}/DoctorCourseRequest/${courseRequestId}/publish`,
       {
         method: "PUT",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "ngrok-skip-browser-warning": "true",
-        },
+        headers: await getAuthHeaders(false),
       },
     );
 
@@ -317,16 +282,11 @@ export const publishCourse = async (courseRequestId: number) => {
 
 export const getPublishedCoursesCount = async (doctorId: number) => {
   try {
-    const token = await AsyncStorage.getItem("doctorToken");
-
     const response = await fetch(
       `${API_BASE_URL}/DoctorCourseRequest/doctor/${doctorId}/published-count`,
       {
         method: "GET",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "ngrok-skip-browser-warning": "true",
-        },
+        headers: await getAuthHeaders(false),
       },
     );
 
@@ -344,8 +304,6 @@ export const uploadCourseImage = async (
   imageUri: string,
 ) => {
   try {
-    const token = await AsyncStorage.getItem("doctorToken");
-
     const formData = new FormData();
 
     formData.append("image", {
@@ -358,10 +316,7 @@ export const uploadCourseImage = async (
       `${API_BASE_URL}/DoctorCourseRequest/${courseRequestId}/upload-image`,
       {
         method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "ngrok-skip-browser-warning": "true",
-        },
+        headers: await getAuthHeaders(false),
         body: formData,
       },
     );
@@ -389,8 +344,6 @@ export const completeTreatmentPlanItem = async (
   },
 ) => {
   try {
-    const token = await AsyncStorage.getItem("doctorToken");
-
     const formData = new FormData();
 
     if (payload.videoUri) {
@@ -421,10 +374,7 @@ export const completeTreatmentPlanItem = async (
       `${API_BASE_URL}/DoctorTreatmentPlanRequest/items/${itemId}/complete`,
       {
         method: "PUT",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "ngrok-skip-browser-warning": "true",
-        },
+        headers: await getAuthHeaders(false),
         body: formData,
       },
     );
@@ -445,16 +395,11 @@ export const completeTreatmentPlanItem = async (
 
 export const getTreatmentPlanRequestById = async (planRequestId: number) => {
   try {
-    const token = await AsyncStorage.getItem("doctorToken");
-
     const response = await fetch(
       `${API_BASE_URL}/DoctorTreatmentPlanRequest/${planRequestId}`,
       {
         method: "GET",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "ngrok-skip-browser-warning": "true",
-        },
+        headers: await getAuthHeaders(false),
       },
     );
 
@@ -498,41 +443,11 @@ export const getPendingRequests = async (doctorId: number) => {
   }
 };
 
-export const unlockTreatmentPlanItem = async (itemId: number) => {
-  try {
-    const token = await AsyncStorage.getItem("doctorToken");
-
-    const response = await fetch(
-      `${API_BASE_URL}/DoctorTreatmentPlanRequest/items/${itemId}/unlock`,
-      {
-        method: "PUT",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "ngrok-skip-browser-warning": "true",
-        },
-      },
-    );
-
-    const text = await response.text();
-
-    if (!response.ok) {
-      console.log("UNLOCK ITEM ERROR:", text);
-      return null;
-    }
-
-    return text ? JSON.parse(text) : true;
-  } catch (error) {
-    console.log("UNLOCK ITEM ERROR:", error);
-    return null;
-  }
-};
 export const uploadDoctorIntroVideo = async (
   doctorId: number,
   videoUri: string,
 ) => {
   try {
-    const token = await AsyncStorage.getItem("doctorToken");
-
     const formData = new FormData();
 
     formData.append("Video", {
@@ -545,10 +460,7 @@ export const uploadDoctorIntroVideo = async (
       `${API_BASE_URL}/Doctor/${doctorId}/intro-video`,
       {
         method: "PUT",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "ngrok-skip-browser-warning": "true",
-        },
+        headers: await getAuthHeaders(false),
         body: formData,
       },
     );

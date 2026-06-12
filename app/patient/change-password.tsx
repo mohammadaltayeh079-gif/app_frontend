@@ -64,34 +64,37 @@ export default function ChangePasswordScreen() {
     try {
       setLoading(true);
 
-      const appUuid = await AsyncStorage.getItem("appUuid");
+      const patientId = await AsyncStorage.getItem("patientId");
 
-      if (!appUuid) {
-        showMessage("خطأ", "لم يتم العثور على معرف الجهاز");
+      if (!patientId) {
+        showMessage("خطأ", "لم يتم العثور على معرف المريض");
         return;
       }
 
-      const response = await fetch(`${API_BASE_URL}/Patient/change-password`, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          "ngrok-skip-browser-warning": "true",
+      const response = await fetch(
+        `${API_BASE_URL}/Patient/change-password/${patientId}`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            "ngrok-skip-browser-warning": "true",
+          },
+          body: JSON.stringify({
+            currentPassword,
+            newPassword,
+            confirmPassword,
+          }),
         },
-        body: JSON.stringify({
-          appUuid,
-          currentPassword,
-          newPassword,
-        }),
-      });
+      );
 
-      const data = await response.json();
+      const message = await response.text();
 
       if (!response.ok) {
-        showMessage("فشل", data?.message || "فشل تغيير كلمة المرور");
+        showMessage("فشل", message || "فشل تغيير كلمة المرور");
         return;
       }
 
-      showMessage("تم", data?.message || "تم تغيير كلمة المرور بنجاح", true);
+      showMessage("تم", message || "تم تغيير كلمة المرور بنجاح", true);
     } catch (error) {
       console.log("CHANGE PASSWORD ERROR:", error);
       showMessage("خطأ", "حدث خطأ أثناء تغيير كلمة المرور");
@@ -160,35 +163,63 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#0F172A",
-    padding: 20,
+    paddingHorizontal: 20,
+    paddingTop: 20,
   },
+
   title: {
-    color: "#fff",
-    fontSize: 26,
-    fontWeight: "bold",
-    marginBottom: 25,
+    color: "#FFFFFF",
+    fontSize: 30,
+    fontWeight: "800",
     textAlign: "center",
+    marginTop: 45,
+    marginBottom: 10,
   },
+
+  subtitle: {
+    color: "#CBD5E1",
+    textAlign: "center",
+    fontSize: 15,
+    marginBottom: 30,
+  },
+
   input: {
-    backgroundColor: "#FFFFFF",
-    borderRadius: 12,
-    padding: 15,
+    backgroundColor: "#1E293B",
+    borderWidth: 1,
+    borderColor: "#334155",
+    borderRadius: 18,
+    paddingHorizontal: 18,
+    paddingVertical: 16,
     marginBottom: 15,
-    color: "#0F172A",
+    color: "#FFFFFF",
+    textAlign: "right",
+    fontSize: 16,
   },
+
   button: {
     backgroundColor: "#7C3AED",
-    padding: 16,
-    borderRadius: 12,
-    marginTop: 10,
+    height: 58,
+    borderRadius: 18,
+    justifyContent: "center",
+    alignItems: "center",
+    marginTop: 15,
+    shadowColor: "#7C3AED",
+    shadowOffset: {
+      width: 0,
+      height: 6,
+    },
+    shadowOpacity: 0.35,
+    shadowRadius: 10,
+    elevation: 8,
   },
+
   buttonDisabled: {
     opacity: 0.7,
   },
+
   buttonText: {
-    color: "#fff",
-    textAlign: "center",
-    fontWeight: "bold",
-    fontSize: 16,
+    color: "#FFFFFF",
+    fontSize: 18,
+    fontWeight: "700",
   },
 });

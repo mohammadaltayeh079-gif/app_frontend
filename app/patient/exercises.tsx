@@ -12,7 +12,7 @@ import BackButton from "../../components/BackButton";
 const exercises = [
   {
     id: "breathing",
-    title: "تمرين التنفس ",
+    title: "تمرين التنفس",
     category: "تنفس واسترخاء",
     duration: "2 دقائق",
     description: "تمرين يساعد على تهدئة التوتر وتنظيم النفس.",
@@ -113,11 +113,50 @@ export default function ExercisesScreen() {
     });
   };
 
+  const getCategoryStyle = (category: string, id: string) => {
+    if (id === "breathing") {
+      return {
+        tagBg: "#CCFBF1",
+        tagText: "#0F766E",
+      };
+    }
+
+    if (category === "Mindfulness") {
+      return {
+        tagBg: "#DBEAFE",
+        tagText: "#2563EB",
+      };
+    }
+
+    if (category === "Positive Psychology") {
+      return {
+        tagBg: "#DCFCE7",
+        tagText: "#16A34A",
+      };
+    }
+
+    if (category === "Self Reflection") {
+      return {
+        tagBg: "#FEF3C7",
+        tagText: "#D97706",
+      };
+    }
+
+    return {
+      tagBg: "#F3E8FF",
+      tagText: "#7C3AED",
+    };
+  };
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.header}>
         <BackButton />
+
         <Text style={styles.headerTitle}>التمارين النفسية</Text>
+        <Text style={styles.headerSubtitle}>
+          تمارين قصيرة تساعدك على تحسين صحتك النفسية
+        </Text>
       </View>
 
       <FlatList
@@ -125,27 +164,43 @@ export default function ExercisesScreen() {
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.container}
         showsVerticalScrollIndicator={false}
-        renderItem={({ item }) => (
-          <TouchableOpacity
-            style={styles.card}
-            activeOpacity={0.9}
-            onPress={() => openExercise(item.id)}
-          >
-            <View style={styles.cardTopRow}>
-              <Text style={styles.category}>{item.category}</Text>
-              <Text style={styles.duration}>{item.duration}</Text>
-            </View>
+        renderItem={({ item }) => {
+          const colors = getCategoryStyle(item.category, item.id);
 
-            <Text style={styles.title}>{item.title}</Text>
+          return (
+            <TouchableOpacity
+              style={styles.card}
+              activeOpacity={0.9}
+              onPress={() => openExercise(item.id)}
+            >
+              <View style={styles.cardContent}>
+                <View style={styles.textContent}>
+                  <View style={styles.categoryContainer}>
+                    <Text
+                      style={[
+                        styles.category,
+                        {
+                          backgroundColor: colors.tagBg,
+                          color: colors.tagText,
+                        },
+                      ]}
+                    >
+                      {item.category}
+                    </Text>
+                  </View>
 
-            <Text style={styles.description}>{item.description}</Text>
+                  <Text style={styles.title}>{item.title}</Text>
 
-            <View style={styles.footerRow}>
-              <Text style={styles.source}>المصدر: {item.source}</Text>
-              <Text style={styles.tapHint}>ابدأ التمرين</Text>
-            </View>
-          </TouchableOpacity>
-        )}
+                  <Text style={styles.description}>{item.description}</Text>
+
+                  <View style={styles.footerRow}>
+                    <Text style={styles.startText}>ابدأ الآن</Text>
+                  </View>
+                </View>
+              </View>
+            </TouchableOpacity>
+          );
+        }}
       />
     </SafeAreaView>
   );
@@ -156,108 +211,96 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "#F8FAFC",
   },
-
   header: {
     paddingTop: 18,
-    paddingHorizontal: 16,
-    paddingBottom: 8,
+    paddingHorizontal: 20,
+    paddingBottom: 10,
   },
-
   headerTitle: {
-    fontSize: 28,
-    fontWeight: "800",
+    fontSize: 34,
+    fontWeight: "900",
     color: "#0F172A",
-    textAlign: "right",
-    marginBottom: 8,
+    textAlign: "left",
+    marginTop: 35,
   },
-
   headerSubtitle: {
-    fontSize: 14,
+    fontSize: 15,
     color: "#64748B",
-    lineHeight: 22,
-    textAlign: "right",
+    lineHeight: 24,
+    textAlign: "left",
+    marginTop: 8,
   },
-
   container: {
-    padding: 16,
-    paddingTop: 10,
+    paddingHorizontal: 20,
+    paddingTop: 14,
     paddingBottom: 30,
   },
-
   card: {
     backgroundColor: "#FFFFFF",
-    borderRadius: 22,
+    borderRadius: 26,
     padding: 18,
-    marginBottom: 14,
+    marginBottom: 16,
     borderWidth: 1,
     borderColor: "#E9D5FF",
     shadowColor: "#7C3AED",
     shadowOpacity: 0.08,
-    shadowRadius: 12,
+    shadowRadius: 14,
     shadowOffset: { width: 0, height: 6 },
     elevation: 3,
   },
-
-  cardTopRow: {
-    flexDirection: "row-reverse",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 10,
+  cardContent: {
+    width: "100%",
   },
 
+  exerciseIcon: {
+    fontSize: 38,
+  },
+  textContent: {
+    width: "100%",
+    alignItems: "flex-end",
+  },
+  categoryContainer: {
+    alignItems: "flex-end",
+    marginBottom: 8,
+  },
   category: {
-    backgroundColor: "#F3E8FF",
-    color: "#7C3AED",
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 999,
     fontSize: 12,
-    fontWeight: "800",
-    overflow: "hidden",
-  },
-
-  duration: {
-    color: "#64748B",
-    fontSize: 12,
-    fontWeight: "700",
-  },
-
-  title: {
-    color: "#1E1B4B",
-    fontSize: 20,
     fontWeight: "900",
-    textAlign: "right",
+    overflow: "hidden",
+    textAlign: "left",
+  },
+  title: {
+    width: "100%",
+    color: "#0F172A",
+    fontSize: 21,
+    fontWeight: "900",
+    textAlign: "left",
     marginBottom: 8,
   },
-
   description: {
+    width: "100%",
     color: "#64748B",
     fontSize: 14,
     lineHeight: 22,
-    textAlign: "right",
+    textAlign: "left",
     marginBottom: 14,
   },
-
   footerRow: {
-    borderTopWidth: 1,
-    borderTopColor: "#F1F5F9",
-    paddingTop: 12,
-    flexDirection: "row-reverse",
-    justifyContent: "space-between",
-    alignItems: "center",
-    gap: 10,
+    width: "100%",
+    alignItems: "flex-start",
   },
-
-  source: {
-    flex: 1,
-    color: "#94A3B8",
-    fontSize: 11,
-    textAlign: "right",
-  },
-
-  tapHint: {
-    color: "#7C3AED",
-    fontSize: 13,
+  startText: {
+    backgroundColor: "#7C3AED",
+    color: "#FFFFFF",
+    fontSize: 14,
     fontWeight: "900",
+    paddingHorizontal: 16,
+    paddingVertical: 9,
+    borderRadius: 14,
+    overflow: "hidden",
+    textAlign: "center",
   },
 });

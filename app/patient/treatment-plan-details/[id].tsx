@@ -57,15 +57,7 @@ export default function TreatmentPlanDetailsScreen() {
   };
 
   const isItemAvailable = (item: any) => {
-    return (
-      item.isUnlocked ||
-      item.IsUnlocked ||
-      item.is_unlocked ||
-      item.isAvailable ||
-      item.IsAvailable ||
-      item.is_available ||
-      false
-    );
+    return item.isUnlocked || item.IsUnlocked || item.is_unlocked || false;
   };
 
   const isItemCompleted = (item: any) => {
@@ -339,8 +331,7 @@ export default function TreatmentPlanDetailsScreen() {
                     </Text>
 
                     <Text style={styles.lockedStageText}>
-                      سيتم فتح هذه المرحلة من قبل الطبيب عند إكمال المرحلة
-                      السابقة.
+                      سيتم فتح هذه المرحلة تلقائيًا بعد إكمال المرحلة السابقة.
                     </Text>
                   </View>
                 );
@@ -376,16 +367,17 @@ export default function TreatmentPlanDetailsScreen() {
                   ) : null}
 
                   {allItems.map((item: any, i: number) => {
-                    const available = stageUnlocked && isItemAvailable(item);
-
                     const itemIdValue =
                       item.itemId || item.ItemId || item.item_id || item.id;
+
+                    const itemCompleted = isItemCompleted(item);
+
+                    const available = isItemAvailable(item) || itemCompleted;
 
                     const completed =
                       isSubscribed &&
                       Boolean(progressPlan) &&
-                      (completedItems.includes(itemIdValue) ||
-                        isItemCompleted(item));
+                      (completedItems.includes(itemIdValue) || itemCompleted);
 
                     const itemType = getText(
                       item.itemType,
@@ -412,6 +404,13 @@ export default function TreatmentPlanDetailsScreen() {
                       item.VideoPath,
                       item.video_path,
                     );
+                    console.log(
+                      "PLAN ITEM:",
+                      itemTitle,
+                      itemType,
+                      videoPath,
+                      item,
+                    );
 
                     return (
                       <View key={i} style={styles.innerCard}>
@@ -435,14 +434,40 @@ export default function TreatmentPlanDetailsScreen() {
                           </Text>
                         ) : !available ? (
                           <Text style={styles.lockedMiniText}>
-                            🔒 لم يتم فتح هذا العنصر بعد من الطبيب
+                            🔒 سيتم فتح هذا العنصر تلقائيًا بعد إكمال العنصر
+                            السابق
                           </Text>
                         ) : completed ? (
-                          <View style={styles.completedBadge}>
-                            <Text style={styles.completedText}>
-                              ✅ تم الإنجاز
-                            </Text>
-                          </View>
+                          <>
+                            <TouchableOpacity
+                              style={styles.completeButton}
+                              onPress={() =>
+                                router.push({
+                                  pathname:
+                                    "/patient/treatment-plan-item/[id]" as any,
+                                  params: {
+                                    id: String(itemIdValue),
+                                    planId: String(id),
+                                    itemType: String(itemType),
+                                    title: String(itemTitle),
+                                    content: String(itemContent),
+                                    expectedEffect: String(expectedEffect),
+                                    videoPath: String(videoPath || ""),
+                                  },
+                                })
+                              }
+                            >
+                              <Text style={styles.completeButtonText}>
+                                عرض العنصر
+                              </Text>
+                            </TouchableOpacity>
+
+                            <View style={styles.completedBadge}>
+                              <Text style={styles.completedText}>
+                                ✅ تم الإنجاز
+                              </Text>
+                            </View>
+                          </>
                         ) : (
                           <TouchableOpacity
                             style={styles.completeButton}
@@ -560,7 +585,7 @@ const styles = StyleSheet.create({
     fontSize: 30,
     fontWeight: "800",
     color: "#0F172A",
-    textAlign: "right",
+    textAlign: "left",
     marginBottom: 18,
   },
 
@@ -598,7 +623,7 @@ const styles = StyleSheet.create({
     fontSize: 22,
     fontWeight: "800",
     color: "#0F172A",
-    textAlign: "right",
+    textAlign: "left",
     marginBottom: 14,
     marginTop: 10,
   },
@@ -607,7 +632,7 @@ const styles = StyleSheet.create({
     fontSize: 15,
     lineHeight: 28,
     color: "#475569",
-    textAlign: "right",
+    textAlign: "left",
     marginBottom: 20,
   },
 
@@ -631,7 +656,7 @@ const styles = StyleSheet.create({
     fontSize: 15,
     lineHeight: 25,
     color: "#334155",
-    textAlign: "right",
+    textAlign: "left",
   },
 
   stageCard: {
@@ -648,7 +673,7 @@ const styles = StyleSheet.create({
     fontSize: 17,
     fontWeight: "800",
     color: "#0F172A",
-    textAlign: "right",
+    textAlign: "left",
     lineHeight: 26,
   },
 
@@ -656,7 +681,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 24,
     color: "#64748B",
-    textAlign: "right",
+    textAlign: "left",
     marginTop: 10,
     marginBottom: 16,
   },
@@ -690,7 +715,7 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: "800",
     color: "#0F172A",
-    textAlign: "right",
+    textAlign: "left",
     marginBottom: 8,
   },
 
@@ -698,14 +723,14 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 24,
     color: "#64748B",
-    textAlign: "right",
+    textAlign: "left",
   },
 
   lockedMiniText: {
     marginTop: 10,
     fontSize: 13,
     color: "#EF4444",
-    textAlign: "right",
+    textAlign: "left",
     fontWeight: "700",
   },
 
@@ -729,7 +754,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 24,
     color: "#B91C1C",
-    textAlign: "right",
+    textAlign: "left",
     marginTop: 10,
   },
 

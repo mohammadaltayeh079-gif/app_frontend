@@ -11,6 +11,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import AppAlert from "../../components/AppAlert";
 // const API_BASE_URL = "https://consensus-headrest-twelve.ngrok-free.dev/api";
 import API_BASE_URL from "@/services/apiService";
 
@@ -126,7 +127,9 @@ export default function DoctorRegisterScreen() {
       Alert.alert("خطأ", "حدثت مشكلة أثناء اختيار الملف");
     }
   };
-
+  const [alertVisible, setAlertVisible] = useState(false);
+  const [alertTitle, setAlertTitle] = useState("");
+  const [alertMessage, setAlertMessage] = useState("");
   const isValidGmail = (value: string) => {
     return /^[a-zA-Z0-9._%+-]+@gmail\.com$/.test(value.trim().toLowerCase());
   };
@@ -179,7 +182,7 @@ export default function DoctorRegisterScreen() {
   const validateStep = () => {
     if (step === 1) {
       if (!specialty) {
-        Alert.alert("تنبيه", "يرجى اختيار التخصص");
+        showMessage("تنبيه", "يرجى اختيار التخصص");
 
         return false;
       }
@@ -332,7 +335,11 @@ export default function DoctorRegisterScreen() {
 
     return true;
   };
-
+  const showMessage = (title: string, message: string) => {
+    setAlertTitle(title);
+    setAlertMessage(message);
+    setAlertVisible(true);
+  };
   const nextStep = () => {
     if (!validateStep()) return;
 
@@ -437,7 +444,7 @@ export default function DoctorRegisterScreen() {
           errorMessage = errorData.message || errorMessage;
         } catch {}
 
-        Alert.alert("خطأ", errorMessage);
+        showMessage("خطأ", errorMessage);
         return;
       }
 
@@ -515,7 +522,8 @@ export default function DoctorRegisterScreen() {
           return;
         }
       }
-
+      console.log("ALL FILES UPLOADED SUCCESSFULLY");
+      console.log("SHOW EMAIL VERIFICATION NOW");
       setTestVerificationCode(
         data.verificationCode ? String(data.verificationCode) : "",
       );
@@ -563,7 +571,7 @@ export default function DoctorRegisterScreen() {
           errorMessage = errorData.message || errorMessage;
         } catch {}
 
-        Alert.alert("خطأ", errorMessage);
+        showMessage("خطأ", errorMessage);
         return;
       }
 
@@ -662,8 +670,9 @@ export default function DoctorRegisterScreen() {
   const renderAccountStep = () => (
     <View style={styles.stepContainer}>
       <Text style={styles.stepTitle}>معلومات الحساب</Text>
+
       <TextInput
-        style={styles.input}
+        style={[styles.input, { textAlign: "right", writingDirection: "rtl" }]}
         placeholder="سنوات الخبرة"
         value={yearsOfExperience}
         onChangeText={setYearsOfExperience}
@@ -674,8 +683,10 @@ export default function DoctorRegisterScreen() {
       <Text
         style={{
           textAlign: "right",
+          writingDirection: "rtl",
           fontWeight: "700",
           marginBottom: 10,
+          alignSelf: "flex-start",
         }}
       >
         الشهادات
@@ -684,7 +695,10 @@ export default function DoctorRegisterScreen() {
       {certificates.map((certificate, index) => (
         <TextInput
           key={index}
-          style={styles.input}
+          style={[
+            styles.input,
+            { textAlign: "right", writingDirection: "rtl" },
+          ]}
           placeholder={`الشهادة ${index + 1}`}
           value={certificate}
           onChangeText={(text) => {
@@ -1045,7 +1059,10 @@ export default function DoctorRegisterScreen() {
                 <Text style={styles.stepTitle}>البيانات الشخصية</Text>
 
                 <TextInput
-                  style={styles.input}
+                  style={[
+                    styles.input,
+                    { textAlign: "right", writingDirection: "rtl" },
+                  ]}
                   placeholder="الاسم الرباعي بالعربي"
                   value={arabicName}
                   onChangeText={setArabicName}
@@ -1053,7 +1070,10 @@ export default function DoctorRegisterScreen() {
                 />
 
                 <TextInput
-                  style={styles.input}
+                  style={[
+                    styles.input,
+                    { textAlign: "right", writingDirection: "ltr" },
+                  ]}
                   placeholder="الاسم الرباعي بالإنجليزي"
                   value={englishName}
                   onChangeText={setEnglishName}
@@ -1061,7 +1081,10 @@ export default function DoctorRegisterScreen() {
                 />
 
                 <TextInput
-                  style={styles.input}
+                  style={[
+                    styles.input,
+                    { textAlign: "right", writingDirection: "rtl" },
+                  ]}
                   placeholder="الرقم الوطني"
                   value={nationalId}
                   onChangeText={setNationalId}
@@ -1414,6 +1437,13 @@ export default function DoctorRegisterScreen() {
           </>
         )}
       </ScrollView>
+      <AppAlert
+        visible={alertVisible}
+        title={alertTitle}
+        message={alertMessage}
+        buttonText="حسنًا"
+        onClose={() => setAlertVisible(false)}
+      />
     </SafeAreaView>
   );
 }
@@ -1431,12 +1461,12 @@ const styles = StyleSheet.create({
     fontSize: 28,
     fontWeight: "800",
     color: "#1E1E2D",
-    textAlign: "center",
+    textAlign: "left",
     marginTop: 8,
     marginBottom: 8,
   },
   stepIndicator: {
-    textAlign: "center",
+    textAlign: "left",
     fontSize: 15,
     color: "#6B7280",
     marginBottom: 20,
@@ -1464,14 +1494,14 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: "700",
     color: "#6C63FF",
-    textAlign: "center",
+    textAlign: "left",
     marginBottom: 18,
   },
   welcomeText: {
     fontSize: 16,
     color: "#4B5563",
     lineHeight: 28,
-    textAlign: "right",
+    textAlign: "left",
     marginBottom: 16,
   },
   infoBox: {
@@ -1482,7 +1512,7 @@ const styles = StyleSheet.create({
   infoBoxText: {
     fontSize: 14,
     color: "#5B50E6",
-    textAlign: "right",
+    textAlign: "left",
     lineHeight: 22,
     fontWeight: "600",
   },
@@ -1491,6 +1521,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     padding: 18,
     marginBottom: 20,
+    alignItems: "stretch",
     shadowColor: "#000",
     shadowOpacity: 0.05,
     shadowRadius: 10,
@@ -1501,13 +1532,14 @@ const styles = StyleSheet.create({
     fontSize: 21,
     fontWeight: "800",
     color: "#1F2937",
-    textAlign: "right",
+    textAlign: "left",
     marginBottom: 8,
   },
   stepSubtitle: {
     fontSize: 14,
     color: "#6B7280",
     textAlign: "right",
+    alignSelf: "flex-start",
     marginBottom: 18,
     lineHeight: 22,
   },
@@ -1515,12 +1547,13 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: "700",
     color: "#1F2937",
-    textAlign: "right",
+    textAlign: "left",
     marginTop: 8,
     marginBottom: 12,
   },
   input: {
     height: 54,
+    width: "100%",
     borderWidth: 1,
     borderColor: "#E5E7EB",
     borderRadius: 14,
@@ -1530,6 +1563,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: "#111827",
     textAlign: "right",
+    writingDirection: "rtl",
   },
   optionsWrapper: {
     gap: 12,
@@ -1550,7 +1584,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: "600",
     color: "#1F2937",
-    textAlign: "right",
+    textAlign: "left",
   },
   optionTextSelected: {
     color: "#5B50E6",
@@ -1568,13 +1602,13 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: "700",
     color: "#1F2937",
-    textAlign: "right",
+    textAlign: "left",
     marginBottom: 10,
   },
   fileNote: {
     fontSize: 13,
     color: "#6B7280",
-    textAlign: "right",
+    textAlign: "left",
     lineHeight: 21,
     marginBottom: 12,
     backgroundColor: "#F9FAFB",
@@ -1627,13 +1661,13 @@ const styles = StyleSheet.create({
     fontSize: 17,
     fontWeight: "800",
     color: "#1F2937",
-    textAlign: "right",
+    textAlign: "left",
     marginBottom: 12,
   },
   reviewText: {
     fontSize: 14,
     color: "#374151",
-    textAlign: "right",
+    textAlign: "left",
     lineHeight: 22,
     marginBottom: 8,
   },
@@ -1647,7 +1681,7 @@ const styles = StyleSheet.create({
   finalMessageText: {
     fontSize: 14,
     color: "#4338CA",
-    textAlign: "right",
+    textAlign: "left",
     lineHeight: 24,
     fontWeight: "600",
   },
@@ -1683,6 +1717,8 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: "#6B7280",
     textAlign: "right",
+    writingDirection: "rtl",
+    alignSelf: "flex-end",
     lineHeight: 20,
     marginBottom: 8,
     fontWeight: "600",

@@ -197,7 +197,7 @@ const styles = StyleSheet.create({
   header: {
     marginTop: 10,
     marginBottom: 20,
-    alignItems: "flex-end",
+    alignItems: "flex-start",
   },
 
   title: {
@@ -229,7 +229,7 @@ const styles = StyleSheet.create({
     fontSize: 17,
     fontWeight: "800",
     color: "#0F172A",
-    textAlign: "right",
+    textAlign: "left",
     marginBottom: 16,
   },
 
@@ -237,7 +237,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 28,
     color: "#475569",
-    textAlign: "right",
+    textAlign: "left",
     marginBottom: 14,
   },
 
@@ -274,7 +274,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: "#0F172A",
     fontWeight: "700",
-    textAlign: "right",
+    textAlign: "left",
     flex: 1,
   },
 
@@ -298,7 +298,7 @@ const styles = StyleSheet.create({
 
   inputContainer: {
     marginBottom: 18,
-    alignItems: "flex-end",
+    alignItems: "flex-start",
   },
 
   label: {
@@ -353,7 +353,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: "#64748B",
     textAlign: "right",
-    alignSelf: "flex-end",
+    alignSelf: "flex-start",
   },
 
   button: {
@@ -376,7 +376,7 @@ const styles = StyleSheet.create({
     padding: 14,
     borderRadius: 12,
     lineHeight: 24,
-    textAlign: "right",
+    textAlign: "left",
     marginBottom: 20,
     borderWidth: 1,
     borderColor: "#FCD34D",

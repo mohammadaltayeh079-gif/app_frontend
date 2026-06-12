@@ -319,14 +319,14 @@ const styles = StyleSheet.create({
     fontSize: 28,
     fontWeight: "900",
     color: "#0F172A",
-    textAlign: "right",
+    textAlign: "left",
     marginBottom: 8,
   },
 
   subtitle: {
     fontSize: 14,
     color: "#64748B",
-    textAlign: "right",
+    textAlign: "left",
     lineHeight: 22,
     marginBottom: 18,
   },
@@ -344,7 +344,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: "#92400E",
     lineHeight: 24,
-    textAlign: "right",
+    textAlign: "left",
     fontWeight: "600",
   },
 
@@ -361,7 +361,7 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: "900",
     color: "#4F46E5",
-    textAlign: "right",
+    textAlign: "left",
     marginBottom: 16,
   },
 
@@ -369,8 +369,8 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: "#0F172A",
     fontWeight: "900",
-    textAlign: "right",
-    alignSelf: "flex-end",
+    textAlign: "left",
+    alignSelf: "flex-start",
     marginBottom: 8,
   },
 
@@ -405,7 +405,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: "900",
     color: "#0F172A",
-    textAlign: "right",
+    textAlign: "left",
     marginBottom: 16,
   },
 

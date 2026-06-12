@@ -324,7 +324,7 @@ const styles = StyleSheet.create({
 
   header: {
     marginBottom: 20,
-    alignItems: "flex-end",
+    alignItems: "flex-start",
   },
 
   title: {
@@ -332,7 +332,7 @@ const styles = StyleSheet.create({
     fontWeight: "800",
     color: "#0F172A",
     marginBottom: 6,
-    textAlign: "right",
+    textAlign: "left",
   },
 
   subtitle: {
@@ -344,7 +344,7 @@ const styles = StyleSheet.create({
 
   inputContainer: {
     marginBottom: 16,
-    alignItems: "flex-end",
+    alignItems: "flex-start",
   },
 
   label: {

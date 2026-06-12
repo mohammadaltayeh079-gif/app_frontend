@@ -13,7 +13,7 @@ export default function BackButton({ dark = false }: Props) {
       onPress={() => router.back()}
     >
       <Text style={[styles.backIcon, { color: dark ? "#FFFFFF" : "#0F172A" }]}>
-        ‹
+        ›
       </Text>
     </TouchableOpacity>
   );
@@ -23,7 +23,7 @@ const styles = StyleSheet.create({
   backButton: {
     position: "absolute",
     top: 35,
-    left: 18,
+    right: 18,
     width: 42,
     height: 42,
     borderRadius: 21,

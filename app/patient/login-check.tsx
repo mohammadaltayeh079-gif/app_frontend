@@ -44,7 +44,7 @@ export default function LoginCheckScreen() {
       console.log("CHECK DEVICE RESPONSE:", data);
 
       if (!data.exists) {
-        router.replace("/patient/guest-setup" as any);
+        router.replace("/account-entry" as any);
         return;
       }
 
@@ -63,7 +63,7 @@ export default function LoginCheckScreen() {
         alignItems: "center",
       }}
     >
-      <ActivityIndicator size="large" color="#7C3AED" />
+      <ActivityIndicator size="large" color="#14B8A6" />
     </View>
   );
 }
